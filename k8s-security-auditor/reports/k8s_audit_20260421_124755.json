@@ -1,0 +1,1916 @@
+{
+  "framework": "cis_k8s",
+  "start_time": "2026-04-21T12:47:54.832107",
+  "end_time": "2026-04-21T12:47:55.730321",
+  "duration_seconds": 0.9,
+  "total_checks": 116,
+  "passed": 1,
+  "failed": 56,
+  "warnings": 59,
+  "errors": 0,
+  "not_applicable": 0,
+  "critical_findings": 12,
+  "high_findings": 34,
+  "compliance_score": 0.86,
+  "findings": [
+    {
+      "control_id": "CIS-5.1.1",
+      "title": "cluster-admin role granted to non-system subjects",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "ClusterRoleBinding",
+      "resource_name": "cluster-admin bindings",
+      "namespace": "cluster-scoped",
+      "description": "The cluster-admin ClusterRole is bound to 2 non-system subject(s). This grants unrestricted access to every API in the cluster.",
+      "remediation": "Review each binding. Replace cluster-admin with a least-privilege ClusterRole or namespace-scoped Role. Use `kubectl get clusterrolebindings` to enumerate all bindings.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "subjects": [
+          {
+            "binding": "kubeadm:cluster-admins",
+            "subject_kind": "Group",
+            "subject_name": "kubeadm:cluster-admins",
+            "namespace": "cluster-scoped"
+          },
+          {
+            "binding": "minikube-rbac",
+            "subject_kind": "ServiceAccount",
+            "subject_name": "default",
+            "namespace": "kube-system"
+          }
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.450819"
+    },
+    {
+      "control_id": "CIS-5.1.3",
+      "title": "ClusterRole 'cluster-admin' uses wildcard permissions",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "ClusterRole",
+      "resource_name": "cluster-admin",
+      "namespace": "cluster-scoped",
+      "description": "ClusterRole 'cluster-admin' contains rules with wildcard verbs or resources, granting overly broad permissions.",
+      "remediation": "Replace wildcards with explicit, minimal permissions. Follow the principle of least privilege: grant only the specific verbs and resources required.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "offending_rules": [
+          {
+            "verbs": [
+              "*"
+            ],
+            "resources": [
+              "*"
+            ],
+            "api_groups": [
+              "*"
+            ]
+          },
+          {
+            "verbs": [
+              "*"
+            ],
+            "resources": null,
+            "api_groups": null
+          }
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.728965"
+    },
+    {
+      "control_id": "CIS-5.1.2",
+      "title": "ClusterRole 'admin' can read Secrets",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "admin",
+      "namespace": "cluster-scoped",
+      "description": "'admin' grants get/list/watch on Secrets. Any subject bound to this role can read all cluster secrets.",
+      "remediation": "Restrict secret access to the minimum required. Use namespace-scoped Roles instead of ClusterRoles where possible. Consider using external secret stores (Vault, AWS Secrets Manager).",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ],
+        "resources": [
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy",
+          "secrets",
+          "services/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.690890"
+    },
+    {
+      "control_id": "CIS-5.1.2",
+      "title": "ClusterRole 'edit' can read Secrets",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "edit",
+      "namespace": "cluster-scoped",
+      "description": "'edit' grants get/list/watch on Secrets. Any subject bound to this role can read all cluster secrets.",
+      "remediation": "Restrict secret access to the minimum required. Use namespace-scoped Roles instead of ClusterRoles where possible. Consider using external secret stores (Vault, AWS Secrets Manager).",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ],
+        "resources": [
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy",
+          "secrets",
+          "services/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.690925"
+    },
+    {
+      "control_id": "CIS-5.1.4",
+      "title": "ClusterRole 'admin' allows pod exec/create",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "admin",
+      "namespace": "cluster-scoped",
+      "description": "Ability to create pods or exec into them is equivalent to root access on the underlying node in many configurations.",
+      "remediation": "Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and namespaces using admission webhooks.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ],
+        "resources": [
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy",
+          "secrets",
+          "services/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.726115"
+    },
+    {
+      "control_id": "CIS-5.1.4",
+      "title": "ClusterRole 'admin' allows pod exec/create",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "admin",
+      "namespace": "cluster-scoped",
+      "description": "Ability to create pods or exec into them is equivalent to root access on the underlying node in many configurations.",
+      "remediation": "Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and namespaces using admission webhooks.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "create",
+          "delete",
+          "deletecollection",
+          "patch",
+          "update"
+        ],
+        "resources": [
+          "pods",
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.726151"
+    },
+    {
+      "control_id": "CIS-5.1.4",
+      "title": "ClusterRole 'edit' allows pod exec/create",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "edit",
+      "namespace": "cluster-scoped",
+      "description": "Ability to create pods or exec into them is equivalent to root access on the underlying node in many configurations.",
+      "remediation": "Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and namespaces using admission webhooks.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "get",
+          "list",
+          "watch"
+        ],
+        "resources": [
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy",
+          "secrets",
+          "services/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.726177"
+    },
+    {
+      "control_id": "CIS-5.1.4",
+      "title": "ClusterRole 'edit' allows pod exec/create",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "ClusterRole",
+      "resource_name": "edit",
+      "namespace": "cluster-scoped",
+      "description": "Ability to create pods or exec into them is equivalent to root access on the underlying node in many configurations.",
+      "remediation": "Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and namespaces using admission webhooks.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "verbs": [
+          "create",
+          "delete",
+          "deletecollection",
+          "patch",
+          "update"
+        ],
+        "resources": [
+          "pods",
+          "pods/attach",
+          "pods/exec",
+          "pods/portforward",
+          "pods/proxy"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.726183"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'default' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "default",
+      "description": "The default ServiceAccount in namespace 'default' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.056412"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'kube-node-lease' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "kube-node-lease",
+      "description": "The default ServiceAccount in namespace 'kube-node-lease' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.274450"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'kube-public' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "kube-public",
+      "description": "The default ServiceAccount in namespace 'kube-public' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.298893"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'kube-system' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "kube-system",
+      "description": "The default ServiceAccount in namespace 'kube-system' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.306339"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'production' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "production",
+      "description": "The default ServiceAccount in namespace 'production' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.319467"
+    },
+    {
+      "control_id": "CIS-5.1.5",
+      "title": "default SA in 'staging' automounts token",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "ServiceAccount",
+      "resource_name": "default",
+      "namespace": "staging",
+      "description": "The default ServiceAccount in namespace 'staging' has automountServiceAccountToken enabled (or unset, which defaults to true). Any pod using this SA gets an API token mounted.",
+      "remediation": "Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use dedicated SAs with minimal permissions per workload.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "automount_value": null
+      },
+      "timestamp": "2026-04-21T12:47:55.337090"
+    },
+    {
+      "control_id": "CIS-5.1.1-ext",
+      "title": "ClusterRole 'admin' has dangerous verbs: {'impersonate'}",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "ClusterRole",
+      "resource_name": "admin",
+      "namespace": "cluster-scoped",
+      "description": "Verbs {'impersonate'} in role 'admin' allow privilege escalation: bind (attach roles), escalate (elevate own role), impersonate (act as other users/SAs).",
+      "remediation": "Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled operator roles with additional audit logging.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "dangerous_verbs": [
+          "impersonate"
+        ],
+        "all_verbs": [
+          "impersonate"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.724649"
+    },
+    {
+      "control_id": "CIS-5.1.1-ext",
+      "title": "ClusterRole 'cluster-admin' has dangerous verbs: {'*'}",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "ClusterRole",
+      "resource_name": "cluster-admin",
+      "namespace": "cluster-scoped",
+      "description": "Verbs {'*'} in role 'cluster-admin' allow privilege escalation: bind (attach roles), escalate (elevate own role), impersonate (act as other users/SAs).",
+      "remediation": "Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled operator roles with additional audit logging.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "dangerous_verbs": [
+          "*"
+        ],
+        "all_verbs": [
+          "*"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.724712"
+    },
+    {
+      "control_id": "CIS-5.1.1-ext",
+      "title": "ClusterRole 'cluster-admin' has dangerous verbs: {'*'}",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "ClusterRole",
+      "resource_name": "cluster-admin",
+      "namespace": "cluster-scoped",
+      "description": "Verbs {'*'} in role 'cluster-admin' allow privilege escalation: bind (attach roles), escalate (elevate own role), impersonate (act as other users/SAs).",
+      "remediation": "Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled operator roles with additional audit logging.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "dangerous_verbs": [
+          "*"
+        ],
+        "all_verbs": [
+          "*"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.724722"
+    },
+    {
+      "control_id": "CIS-5.1.1-ext",
+      "title": "ClusterRole 'edit' has dangerous verbs: {'impersonate'}",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "ClusterRole",
+      "resource_name": "edit",
+      "namespace": "cluster-scoped",
+      "description": "Verbs {'impersonate'} in role 'edit' allow privilege escalation: bind (attach roles), escalate (elevate own role), impersonate (act as other users/SAs).",
+      "remediation": "Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled operator roles with additional audit logging.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "dangerous_verbs": [
+          "impersonate"
+        ],
+        "all_verbs": [
+          "impersonate"
+        ]
+      },
+      "timestamp": "2026-04-21T12:47:55.724733"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'node' in pod 'webapp-77f559fc47-c8tf5' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "webapp-77f559fc47-c8tf5",
+      "namespace": "default",
+      "description": "Container 'node' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.056725"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'node' in pod 'webapp-77f559fc47-c8tf5' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "webapp-77f559fc47-c8tf5",
+      "namespace": "default",
+      "description": "Container 'node' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.056751"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'node' in pod 'webapp-77f559fc47-c8tf5' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "webapp-77f559fc47-c8tf5",
+      "namespace": "default",
+      "description": "Container 'node' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.056770"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'node' in pod 'webapp-77f559fc47-c8tf5' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "webapp-77f559fc47-c8tf5",
+      "namespace": "default",
+      "description": "Container 'node' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.056790"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'coredns' in pod 'coredns-7d764666f9-cnrk9' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "coredns-7d764666f9-cnrk9",
+      "namespace": "kube-system",
+      "description": "Container 'coredns' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640460"
+    },
+    {
+      "control_id": "CIS-5.2.9",
+      "title": "Container 'coredns' in pod 'coredns-7d764666f9-cnrk9' has NET_RAW capability",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "coredns-7d764666f9-cnrk9",
+      "namespace": "kube-system",
+      "description": "NET_RAW allows ARP poisoning and other network attacks from within the pod.",
+      "remediation": "Add NET_RAW to capabilities.drop list.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640482"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'etcd-minikube' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'etcd-minikube' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640499"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'etcd' in pod 'etcd-minikube' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'etcd' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640506"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'etcd' in pod 'etcd-minikube' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'etcd' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.640512"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'etcd' in pod 'etcd-minikube' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'etcd' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640516"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'etcd' in pod 'etcd-minikube' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'etcd' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640521"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'etcd-minikube' mounts sensitive hostPath: /var/lib/minikube/certs/etcd",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'etcd-minikube' mounts the host path '/var/lib/minikube/certs/etcd'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/var/lib/minikube/certs/etcd",
+        "volume_name": "etcd-certs"
+      },
+      "timestamp": "2026-04-21T12:47:55.640536"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'etcd-minikube' mounts sensitive hostPath: /var/lib/minikube/etcd",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "etcd-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'etcd-minikube' mounts the host path '/var/lib/minikube/etcd'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/var/lib/minikube/etcd",
+        "volume_name": "etcd-data"
+      },
+      "timestamp": "2026-04-21T12:47:55.640546"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'kube-apiserver-minikube' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640555"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-apiserver' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640562"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'kube-apiserver' in pod 'kube-apiserver-minikube' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-apiserver' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.640566"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-apiserver' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640570"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-apiserver' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640574"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /etc/ssl/certs",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' mounts the host path '/etc/ssl/certs'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/ssl/certs",
+        "volume_name": "ca-certs"
+      },
+      "timestamp": "2026-04-21T12:47:55.640590"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /etc/ca-certificates",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' mounts the host path '/etc/ca-certificates'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/ca-certificates",
+        "volume_name": "etc-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640598"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /var/lib/minikube/certs",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' mounts the host path '/var/lib/minikube/certs'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/var/lib/minikube/certs",
+        "volume_name": "k8s-certs"
+      },
+      "timestamp": "2026-04-21T12:47:55.640606"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /usr/local/share/ca-certificates",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' mounts the host path '/usr/local/share/ca-certificates'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/usr/local/share/ca-certificates",
+        "volume_name": "usr-local-share-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640613"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /usr/share/ca-certificates",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-apiserver-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-apiserver-minikube' mounts the host path '/usr/share/ca-certificates'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/usr/share/ca-certificates",
+        "volume_name": "usr-share-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640620"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'kube-controller-manager-minikube' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640628"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-controller-manager' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640633"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-controller-manager' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.640638"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-controller-manager' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640642"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-controller-manager' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640646"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/ssl/certs",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/etc/ssl/certs'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/ssl/certs",
+        "volume_name": "ca-certs"
+      },
+      "timestamp": "2026-04-21T12:47:55.640655"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/ca-certificates",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/etc/ca-certificates'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/ca-certificates",
+        "volume_name": "etc-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640662"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/libexec/kubernetes/kubelet-plugins/volume/exec",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/usr/libexec/kubernetes/kubelet-plugins/volume/exec'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/usr/libexec/kubernetes/kubelet-plugins/volume/exec",
+        "volume_name": "flexvolume-dir"
+      },
+      "timestamp": "2026-04-21T12:47:55.640669"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /var/lib/minikube/certs",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/var/lib/minikube/certs'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/var/lib/minikube/certs",
+        "volume_name": "k8s-certs"
+      },
+      "timestamp": "2026-04-21T12:47:55.640676"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/kubernetes/controller-manager.conf",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/etc/kubernetes/controller-manager.conf'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/kubernetes/controller-manager.conf",
+        "volume_name": "kubeconfig"
+      },
+      "timestamp": "2026-04-21T12:47:55.640683"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/local/share/ca-certificates",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/usr/local/share/ca-certificates'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/usr/local/share/ca-certificates",
+        "volume_name": "usr-local-share-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640689"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/share/ca-certificates",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-controller-manager-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-controller-manager-minikube' mounts the host path '/usr/share/ca-certificates'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/usr/share/ca-certificates",
+        "volume_name": "usr-share-ca-certificates"
+      },
+      "timestamp": "2026-04-21T12:47:55.640695"
+    },
+    {
+      "control_id": "CIS-5.2.1",
+      "title": "Privileged container 'kube-proxy' in pod 'kube-proxy-kbm7w'",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' is running in privileged mode. Privileged containers have full host-level access and can escape the container boundary.",
+      "remediation": "Set securityContext.privileged: false. If the workload requires elevated permissions, use specific Linux capabilities instead (drop ALL, add only what's needed).",
+      "framework": "cis_k8s",
+      "evidence": {
+        "container": "kube-proxy",
+        "privileged": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640704"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'kube-proxy-kbm7w' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-proxy-kbm7w' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640709"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640715"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'kube-proxy' in pod 'kube-proxy-kbm7w' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": null
+      },
+      "timestamp": "2026-04-21T12:47:55.640719"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640724"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640728"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-proxy-kbm7w' mounts sensitive hostPath: /run/xtables.lock",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-proxy-kbm7w' mounts the host path '/run/xtables.lock'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/run/xtables.lock",
+        "volume_name": "xtables-lock"
+      },
+      "timestamp": "2026-04-21T12:47:55.640736"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-proxy-kbm7w' mounts sensitive hostPath: /lib/modules",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-proxy-kbm7w' mounts the host path '/lib/modules'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/lib/modules",
+        "volume_name": "lib-modules"
+      },
+      "timestamp": "2026-04-21T12:47:55.640743"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'kube-scheduler-minikube' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-scheduler-minikube' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640751"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-scheduler' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640757"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'kube-scheduler' in pod 'kube-scheduler-minikube' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-scheduler' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.640761"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-scheduler' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640765"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Container 'kube-scheduler' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640769"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'kube-scheduler-minikube' mounts sensitive hostPath: /etc/kubernetes/scheduler.conf",
+      "severity": "CRITICAL",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "kube-scheduler-minikube",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-scheduler-minikube' mounts the host path '/etc/kubernetes/scheduler.conf'. This is a sensitive path that allows full node access.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/etc/kubernetes/scheduler.conf",
+        "volume_name": "kubeconfig"
+      },
+      "timestamp": "2026-04-21T12:47:55.640778"
+    },
+    {
+      "control_id": "CIS-5.2.4",
+      "title": "Pod 'storage-provisioner' has hostNetwork: true",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Pod 'storage-provisioner' sets hostNetwork: true. Allows the pod to listen on host network interfaces and bypass NetworkPolicies.",
+      "remediation": "Set hostNetwork: false in the pod spec unless required by a system component.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "hostNetwork": true
+      },
+      "timestamp": "2026-04-21T12:47:55.640784"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'storage-provisioner' in pod 'storage-provisioner' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Container 'storage-provisioner' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640790"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'storage-provisioner' in pod 'storage-provisioner' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Container 'storage-provisioner' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.640794"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'storage-provisioner' in pod 'storage-provisioner' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Container 'storage-provisioner' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640798"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'storage-provisioner' in pod 'storage-provisioner' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Container 'storage-provisioner' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.640804"
+    },
+    {
+      "control_id": "CIS-5.2.3-ext",
+      "title": "Pod 'storage-provisioner' mounts sensitive hostPath: /tmp",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Pod 'storage-provisioner' mounts the host path '/tmp'. hostPath mounts reduce container isolation.",
+      "remediation": "Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a DaemonSet (e.g. log agent), restrict using readOnly: true.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "host_path": "/tmp",
+        "volume_name": "tmp"
+      },
+      "timestamp": "2026-04-21T12:47:55.640813"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "nginx-b6485fcbb-ftk42",
+      "namespace": "production",
+      "description": "Container 'nginx' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.189364"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "nginx-b6485fcbb-ftk42",
+      "namespace": "production",
+      "description": "Container 'nginx' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.189378"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "nginx-b6485fcbb-ftk42",
+      "namespace": "production",
+      "description": "Container 'nginx' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.189384"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "nginx-b6485fcbb-ftk42",
+      "namespace": "production",
+      "description": "Container 'nginx' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.189389"
+    },
+    {
+      "control_id": "CIS-5.2.6",
+      "title": "Container 'python' in pod 'api-86cdccc75b-n5rvm' has no runAsUser/runAsNonRoot",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "api-86cdccc75b-n5rvm",
+      "namespace": "staging",
+      "description": "Container 'python' does not set runAsNonRoot or runAsUser. The effective UID depends on the image ENTRYPOINT.",
+      "remediation": "Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.186872"
+    },
+    {
+      "control_id": "CIS-5.2.5",
+      "title": "Container 'python' in pod 'api-86cdccc75b-n5rvm' allows privilege escalation",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Pod",
+      "resource_name": "api-86cdccc75b-n5rvm",
+      "namespace": "staging",
+      "description": "Container 'python' does not set allowPrivilegeEscalation: false, meaning processes inside can gain more privileges than the parent process (e.g. via setuid binaries).",
+      "remediation": "Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/setgid bits.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "allow_privilege_escalation": "unset"
+      },
+      "timestamp": "2026-04-21T12:47:55.186886"
+    },
+    {
+      "control_id": "CIS-5.2.7",
+      "title": "Container 'python' in pod 'api-86cdccc75b-n5rvm' has no capability drop",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "api-86cdccc75b-n5rvm",
+      "namespace": "staging",
+      "description": "Container 'python' does not drop any Linux capabilities. Default capabilities include NET_BIND_SERVICE which may not be needed.",
+      "remediation": "Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.186894"
+    },
+    {
+      "control_id": "CIS-5.2.4-ext",
+      "title": "Container 'python' in pod 'api-86cdccc75b-n5rvm' has writable root filesystem",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "api-86cdccc75b-n5rvm",
+      "namespace": "staging",
+      "description": "Container 'python' does not set readOnlyRootFilesystem: true. A writable root filesystem allows persistence of malicious files.",
+      "remediation": "Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to write to (e.g., /tmp, /var/cache).",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.186904"
+    },
+    {
+      "control_id": "CIS-5.3.1",
+      "title": "Namespace 'default' has no NetworkPolicies",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Namespace",
+      "resource_name": "default",
+      "namespace": "default",
+      "description": "Namespace 'default' has zero NetworkPolicies. All pod-to-pod traffic is allowed by default, violating the principle of least privilege.",
+      "remediation": "Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:\n  apiVersion: networking.k8s.io/v1\n  kind: NetworkPolicy\n  metadata:\n    name: default-deny-all\n  spec:\n    podSelector: {}\n    policyTypes: [Ingress, Egress]",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.056672"
+    },
+    {
+      "control_id": "CIS-5.3.1",
+      "title": "Namespace 'production' has no NetworkPolicies",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Namespace",
+      "resource_name": "production",
+      "namespace": "production",
+      "description": "Namespace 'production' has zero NetworkPolicies. All pod-to-pod traffic is allowed by default, violating the principle of least privilege.",
+      "remediation": "Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:\n  apiVersion: networking.k8s.io/v1\n  kind: NetworkPolicy\n  metadata:\n    name: default-deny-all\n  spec:\n    podSelector: {}\n    policyTypes: [Ingress, Egress]",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.096559"
+    },
+    {
+      "control_id": "CIS-5.3.1",
+      "title": "Namespace 'staging' has no NetworkPolicies",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Namespace",
+      "resource_name": "staging",
+      "namespace": "staging",
+      "description": "Namespace 'staging' has zero NetworkPolicies. All pod-to-pod traffic is allowed by default, violating the principle of least privilege.",
+      "remediation": "Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:\n  apiVersion: networking.k8s.io/v1\n  kind: NetworkPolicy\n  metadata:\n    name: default-deny-all\n  spec:\n    podSelector: {}\n    policyTypes: [Ingress, Egress]",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.093586"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'webapp-77f559fc47-c8tf5' in 'default' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "webapp-77f559fc47-c8tf5",
+      "namespace": "default",
+      "description": "Pod 'webapp-77f559fc47-c8tf5' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "default"
+      },
+      "timestamp": "2026-04-21T12:47:55.310946"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'coredns-7d764666f9-cnrk9' in 'kube-system' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "coredns-7d764666f9-cnrk9",
+      "namespace": "kube-system",
+      "description": "Pod 'coredns-7d764666f9-cnrk9' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "coredns"
+      },
+      "timestamp": "2026-04-21T12:47:55.686038"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'kube-proxy-kbm7w' in 'kube-system' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "kube-proxy-kbm7w",
+      "namespace": "kube-system",
+      "description": "Pod 'kube-proxy-kbm7w' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "kube-proxy"
+      },
+      "timestamp": "2026-04-21T12:47:55.686065"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'storage-provisioner' in 'kube-system' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "storage-provisioner",
+      "namespace": "kube-system",
+      "description": "Pod 'storage-provisioner' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "storage-provisioner"
+      },
+      "timestamp": "2026-04-21T12:47:55.686075"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'nginx-b6485fcbb-ftk42' in 'production' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "nginx-b6485fcbb-ftk42",
+      "namespace": "production",
+      "description": "Pod 'nginx-b6485fcbb-ftk42' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "default"
+      },
+      "timestamp": "2026-04-21T12:47:55.290320"
+    },
+    {
+      "control_id": "CIS-5.4.3",
+      "title": "Pod 'api-86cdccc75b-n5rvm' in 'staging' has SA token auto-mounted",
+      "severity": "MEDIUM",
+      "status": "WARN",
+      "resource_type": "Pod",
+      "resource_name": "api-86cdccc75b-n5rvm",
+      "namespace": "staging",
+      "description": "Pod 'api-86cdccc75b-n5rvm' has an auto-mounted service account token. If the pod is compromised, the token can be used to authenticate to the Kubernetes API.",
+      "remediation": "If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use projected volume tokens with short expiry if API access is needed.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "service_account": "default"
+      },
+      "timestamp": "2026-04-21T12:47:55.318633"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'default' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "default",
+      "namespace": "default",
+      "description": "Namespace 'default' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300670"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'kube-node-lease' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "kube-node-lease",
+      "namespace": "kube-node-lease",
+      "description": "Namespace 'kube-node-lease' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300687"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'kube-public' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "kube-public",
+      "namespace": "kube-public",
+      "description": "Namespace 'kube-public' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300696"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'kube-system' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "kube-system",
+      "namespace": "kube-system",
+      "description": "Namespace 'kube-system' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300703"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'production' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "production",
+      "namespace": "production",
+      "description": "Namespace 'production' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300710"
+    },
+    {
+      "control_id": "CIS-5.7.1",
+      "title": "Namespace 'staging' has no PodSecurity admission label",
+      "severity": "HIGH",
+      "status": "WARN",
+      "resource_type": "Namespace",
+      "resource_name": "staging",
+      "namespace": "staging",
+      "description": "Namespace 'staging' does not have a pod-security.kubernetes.io/enforce label. Without PSA, any pod spec is allowed regardless of security context.",
+      "remediation": "Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system namespaces that require privileged, add the label explicitly to document the intent.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.300731"
+    },
+    {
+      "control_id": "CIS-4.1.2",
+      "title": "Node 'minikube' OS info collected",
+      "severity": "LOW",
+      "status": "PASS",
+      "resource_type": "Node",
+      "resource_name": "minikube",
+      "namespace": "cluster-scoped",
+      "description": "OS: Debian GNU/Linux 12 (bookworm) | Kernel: 6.12.69-linuxkit",
+      "remediation": "",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:54.964626"
+    },
+    {
+      "control_id": "K8S-WL-1",
+      "title": "Deployment 'webapp' container 'node' missing resource limits",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "webapp",
+      "namespace": "default",
+      "description": "Container 'node' in Deployment 'webapp' has no resource limits. Unlimited containers can consume all node resources, causing noisy-neighbour effects or node exhaustion (DoS vector).",
+      "remediation": "Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed decisions.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.316295"
+    },
+    {
+      "control_id": "K8S-WL-2",
+      "title": "Deployment 'webapp' container 'node' missing livenessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "webapp",
+      "namespace": "default",
+      "description": "Container 'node' has no livenessProbe. Kubernetes cannot automatically restart a deadlocked container.",
+      "remediation": "Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.316309"
+    },
+    {
+      "control_id": "K8S-WL-3",
+      "title": "Deployment 'webapp' container 'node' missing readinessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "webapp",
+      "namespace": "default",
+      "description": "Container 'node' has no readinessProbe. Traffic may be sent to pods that are not yet ready to serve requests.",
+      "remediation": "Add a readinessProbe to prevent traffic being routed to unready pods.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.316315"
+    },
+    {
+      "control_id": "K8S-WL-4",
+      "title": "Deployment 'webapp' container 'node' uses 'latest' or untagged image",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "webapp",
+      "namespace": "default",
+      "description": "Container 'node' uses image 'node:latest'. The 'latest' tag or missing tag means deployments are non-deterministic and may pull a compromised image update.",
+      "remediation": "Pin image to a specific immutable tag (SHA digest preferred): image: node@sha256:<digest>",
+      "framework": "cis_k8s",
+      "evidence": {
+        "image": "node:latest"
+      },
+      "timestamp": "2026-04-21T12:47:55.316324"
+    },
+    {
+      "control_id": "K8S-WL-6",
+      "title": "Deployment 'webapp' in 'default' has only 1 replica(s)",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "webapp",
+      "namespace": "default",
+      "description": "Deployment 'webapp' runs with 1 replica(s). Single-replica deployments have no HA and can be disrupted by node failures.",
+      "remediation": "Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "replicas": 1
+      },
+      "timestamp": "2026-04-21T12:47:55.316333"
+    },
+    {
+      "control_id": "K8S-WL-6",
+      "title": "Deployment 'coredns' in 'kube-system' has only 1 replica(s)",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "coredns",
+      "namespace": "kube-system",
+      "description": "Deployment 'coredns' runs with 1 replica(s). Single-replica deployments have no HA and can be disrupted by node failures.",
+      "remediation": "Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "replicas": 1
+      },
+      "timestamp": "2026-04-21T12:47:55.438733"
+    },
+    {
+      "control_id": "K8S-WL-1",
+      "title": "DaemonSet 'kube-proxy' container 'kube-proxy' missing resource limits",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "DaemonSet",
+      "resource_name": "kube-proxy",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' in DaemonSet 'kube-proxy' has no resource limits. Unlimited containers can consume all node resources, causing noisy-neighbour effects or node exhaustion (DoS vector).",
+      "remediation": "Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed decisions.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.422584"
+    },
+    {
+      "control_id": "K8S-WL-2",
+      "title": "DaemonSet 'kube-proxy' container 'kube-proxy' missing livenessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "DaemonSet",
+      "resource_name": "kube-proxy",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' has no livenessProbe. Kubernetes cannot automatically restart a deadlocked container.",
+      "remediation": "Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.422603"
+    },
+    {
+      "control_id": "K8S-WL-3",
+      "title": "DaemonSet 'kube-proxy' container 'kube-proxy' missing readinessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "DaemonSet",
+      "resource_name": "kube-proxy",
+      "namespace": "kube-system",
+      "description": "Container 'kube-proxy' has no readinessProbe. Traffic may be sent to pods that are not yet ready to serve requests.",
+      "remediation": "Add a readinessProbe to prevent traffic being routed to unready pods.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.422613"
+    },
+    {
+      "control_id": "K8S-WL-1",
+      "title": "Deployment 'nginx' container 'nginx' missing resource limits",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "nginx",
+      "namespace": "production",
+      "description": "Container 'nginx' in Deployment 'nginx' has no resource limits. Unlimited containers can consume all node resources, causing noisy-neighbour effects or node exhaustion (DoS vector).",
+      "remediation": "Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed decisions.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.477174"
+    },
+    {
+      "control_id": "K8S-WL-2",
+      "title": "Deployment 'nginx' container 'nginx' missing livenessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "nginx",
+      "namespace": "production",
+      "description": "Container 'nginx' has no livenessProbe. Kubernetes cannot automatically restart a deadlocked container.",
+      "remediation": "Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.477190"
+    },
+    {
+      "control_id": "K8S-WL-3",
+      "title": "Deployment 'nginx' container 'nginx' missing readinessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "nginx",
+      "namespace": "production",
+      "description": "Container 'nginx' has no readinessProbe. Traffic may be sent to pods that are not yet ready to serve requests.",
+      "remediation": "Add a readinessProbe to prevent traffic being routed to unready pods.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.477196"
+    },
+    {
+      "control_id": "K8S-WL-4",
+      "title": "Deployment 'nginx' container 'nginx' uses 'latest' or untagged image",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "nginx",
+      "namespace": "production",
+      "description": "Container 'nginx' uses image 'nginx:latest'. The 'latest' tag or missing tag means deployments are non-deterministic and may pull a compromised image update.",
+      "remediation": "Pin image to a specific immutable tag (SHA digest preferred): image: nginx@sha256:<digest>",
+      "framework": "cis_k8s",
+      "evidence": {
+        "image": "nginx:latest"
+      },
+      "timestamp": "2026-04-21T12:47:55.477209"
+    },
+    {
+      "control_id": "K8S-WL-6",
+      "title": "Deployment 'nginx' in 'production' has only 1 replica(s)",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "nginx",
+      "namespace": "production",
+      "description": "Deployment 'nginx' runs with 1 replica(s). Single-replica deployments have no HA and can be disrupted by node failures.",
+      "remediation": "Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "replicas": 1
+      },
+      "timestamp": "2026-04-21T12:47:55.477219"
+    },
+    {
+      "control_id": "K8S-WL-1",
+      "title": "Deployment 'api' container 'python' missing resource limits",
+      "severity": "MEDIUM",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "api",
+      "namespace": "staging",
+      "description": "Container 'python' in Deployment 'api' has no resource limits. Unlimited containers can consume all node resources, causing noisy-neighbour effects or node exhaustion (DoS vector).",
+      "remediation": "Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed decisions.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.509200"
+    },
+    {
+      "control_id": "K8S-WL-2",
+      "title": "Deployment 'api' container 'python' missing livenessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "api",
+      "namespace": "staging",
+      "description": "Container 'python' has no livenessProbe. Kubernetes cannot automatically restart a deadlocked container.",
+      "remediation": "Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.509217"
+    },
+    {
+      "control_id": "K8S-WL-3",
+      "title": "Deployment 'api' container 'python' missing readinessProbe",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "api",
+      "namespace": "staging",
+      "description": "Container 'python' has no readinessProbe. Traffic may be sent to pods that are not yet ready to serve requests.",
+      "remediation": "Add a readinessProbe to prevent traffic being routed to unready pods.",
+      "framework": "cis_k8s",
+      "evidence": {},
+      "timestamp": "2026-04-21T12:47:55.509224"
+    },
+    {
+      "control_id": "K8S-WL-4",
+      "title": "Deployment 'api' container 'python' uses 'latest' or untagged image",
+      "severity": "HIGH",
+      "status": "FAIL",
+      "resource_type": "Deployment",
+      "resource_name": "api",
+      "namespace": "staging",
+      "description": "Container 'python' uses image 'python:latest'. The 'latest' tag or missing tag means deployments are non-deterministic and may pull a compromised image update.",
+      "remediation": "Pin image to a specific immutable tag (SHA digest preferred): image: python@sha256:<digest>",
+      "framework": "cis_k8s",
+      "evidence": {
+        "image": "python:latest"
+      },
+      "timestamp": "2026-04-21T12:47:55.509234"
+    },
+    {
+      "control_id": "K8S-WL-6",
+      "title": "Deployment 'api' in 'staging' has only 1 replica(s)",
+      "severity": "LOW",
+      "status": "WARN",
+      "resource_type": "Deployment",
+      "resource_name": "api",
+      "namespace": "staging",
+      "description": "Deployment 'api' runs with 1 replica(s). Single-replica deployments have no HA and can be disrupted by node failures.",
+      "remediation": "Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.",
+      "framework": "cis_k8s",
+      "evidence": {
+        "replicas": 1
+      },
+      "timestamp": "2026-04-21T12:47:55.509243"
+    }
+  ]
+}

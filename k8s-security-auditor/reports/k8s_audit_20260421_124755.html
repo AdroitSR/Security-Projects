@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K8s Security Audit Report — 2026-04-21</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #0f172a; color: #e2e8f0; padding: 24px; }
+  h1 { font-size: 28px; color: #f1f5f9; margin-bottom: 4px; }
+  .subtitle { color: #64748b; font-size: 14px; margin-bottom: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+           gap: 16px; margin-bottom: 32px; }
+  .card { background: #1e293b; border-radius: 12px; padding: 20px;
+           border: 1px solid #334155; }
+  .card .label { font-size: 12px; color: #64748b; text-transform: uppercase;
+                  letter-spacing: 0.05em; margin-bottom: 8px; }
+  .card .value { font-size: 32px; font-weight: 700; }
+  .score { color: #dc2626; }
+  .critical { color: #dc2626; }
+  .high { color: #ea580c; }
+  .pass { color: #16a34a; }
+  .fail { color: #dc2626; }
+  table { width: 100%; border-collapse: collapse; background: #1e293b;
+           border-radius: 12px; overflow: hidden; }
+  th { background: #334155; color: #94a3b8; font-size: 12px; font-weight: 600;
+        text-align: left; padding: 12px 16px; text-transform: uppercase;
+        letter-spacing: 0.05em; }
+  td { padding: 12px 16px; border-bottom: 1px solid #1e293b; font-size: 13px;
+        vertical-align: top; background: #1e293b; }
+  tr:hover td { background: #243045; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px;
+          font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7dd3fc; }
+  .section-title { font-size: 18px; font-weight: 600; color: #f1f5f9;
+                    margin: 32px 0 16px; }
+  .progress-bar { background: #334155; border-radius: 9999px; height: 12px;
+                   margin: 16px 0 32px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 9999px;
+                    background: linear-gradient(90deg, #dc2626, #dc2626cc);
+                    width: 0.9%; transition: width 1s; }
+</style>
+</head>
+<body>
+  <h1>🔐 Kubernetes Security Audit Report</h1>
+  <div class="subtitle">
+    Framework: cis_k8s &nbsp;|&nbsp;
+    Cluster scan: 2026-04-21T12:47:54 UTC &nbsp;|&nbsp;
+    Duration: 0.9s
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Compliance Score</div>
+      <div class="value score">0.9%</div>
+    </div>
+    <div class="card">
+      <div class="label">Total Checks</div>
+      <div class="value">116</div>
+    </div>
+    <div class="card">
+      <div class="label">Passed</div>
+      <div class="value pass">1</div>
+    </div>
+    <div class="card">
+      <div class="label">Failed</div>
+      <div class="value fail">56</div>
+    </div>
+    <div class="card">
+      <div class="label">Critical</div>
+      <div class="value critical">12</div>
+    </div>
+    <div class="card">
+      <div class="label">High</div>
+      <div class="value high">34</div>
+    </div>
+    <div class="card">
+      <div class="label">Warnings</div>
+      <div class="value" style="color:#d97706">59</div>
+    </div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill"></div>
+  </div>
+
+  <div class="section-title">All Findings</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Control ID</th>
+        <th>Title</th>
+        <th>Severity</th>
+        <th>Status</th>
+        <th>Resource Type</th>
+        <th>Resource</th>
+        <th>Namespace</th>
+        <th>Remediation</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.1</code></td>
+          <td>cluster-admin role granted to non-system subjects</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRoleBinding</td>
+          <td><code>cluster-admin bindings</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Review each binding. Replace cluster-admin with a least-privilege ClusterRole or namespace-scoped Role. Use `kubectl get...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.1-ext</code></td>
+          <td>ClusterRole 'admin' has dangerous verbs: {'impersonate'}</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRole</td>
+          <td><code>admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.1-ext</code></td>
+          <td>ClusterRole 'cluster-admin' has dangerous verbs: {'*'}</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRole</td>
+          <td><code>cluster-admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.1-ext</code></td>
+          <td>ClusterRole 'cluster-admin' has dangerous verbs: {'*'}</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRole</td>
+          <td><code>cluster-admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.1-ext</code></td>
+          <td>ClusterRole 'edit' has dangerous verbs: {'impersonate'}</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRole</td>
+          <td><code>edit</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove bind, escalate, and impersonate verbs unless absolutely required. These should only appear in tightly controlled ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /etc/ssl/certs</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /etc/ca-certificates</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/ssl/certs</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/ca-certificates</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /etc/kubernetes/controller-manager.conf</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.1</code></td>
+          <td>Privileged container 'kube-proxy' in pod 'kube-proxy-kbm7w'</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.privileged: false. If the workload requires elevated permissions, use specific Linux capabilities in...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-scheduler-minikube' mounts sensitive hostPath: /etc/kubernetes/scheduler.conf</td>
+          <td><span style="color:#dc2626;font-weight:bold">CRITICAL</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.3</code></td>
+          <td>ClusterRole 'cluster-admin' uses wildcard permissions</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ClusterRole</td>
+          <td><code>cluster-admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Replace wildcards with explicit, minimal permissions. Follow the principle of least privilege: grant only the specific v...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.2</code></td>
+          <td>ClusterRole 'admin' can read Secrets</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Restrict secret access to the minimum required. Use namespace-scoped Roles instead of ClusterRoles where possible. Consi...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.2</code></td>
+          <td>ClusterRole 'edit' can read Secrets</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>edit</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Restrict secret access to the minimum required. Use namespace-scoped Roles instead of ClusterRoles where possible. Consi...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.4</code></td>
+          <td>ClusterRole 'admin' allows pod exec/create</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.4</code></td>
+          <td>ClusterRole 'admin' allows pod exec/create</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>admin</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.4</code></td>
+          <td>ClusterRole 'edit' allows pod exec/create</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>edit</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.4</code></td>
+          <td>ClusterRole 'edit' allows pod exec/create</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>ClusterRole</td>
+          <td><code>edit</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px">Remove pods/exec from this role unless strictly necessary. If pod creation is required, restrict the allowed images and ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'node' in pod 'webapp-77f559fc47-c8tf5' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>webapp-77f559fc47-c8tf5</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'etcd-minikube' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'etcd' in pod 'etcd-minikube' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'etcd-minikube' mounts sensitive hostPath: /var/lib/minikube/certs/etcd</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'etcd-minikube' mounts sensitive hostPath: /var/lib/minikube/etcd</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'kube-apiserver-minikube' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'kube-apiserver' in pod 'kube-apiserver-minikube' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /var/lib/minikube/certs</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /usr/local/share/ca-certificates</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-apiserver-minikube' mounts sensitive hostPath: /usr/share/ca-certificates</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'kube-controller-manager-minikube' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/libexec/kubernetes/kubelet-plugins/volume/exec</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /var/lib/minikube/certs</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/local/share/ca-certificates</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-controller-manager-minikube' mounts sensitive hostPath: /usr/share/ca-certificates</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'kube-proxy-kbm7w' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'kube-proxy' in pod 'kube-proxy-kbm7w' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-proxy-kbm7w' mounts sensitive hostPath: /run/xtables.lock</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'kube-proxy-kbm7w' mounts sensitive hostPath: /lib/modules</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'kube-scheduler-minikube' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'kube-scheduler' in pod 'kube-scheduler-minikube' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4</code></td>
+          <td>Pod 'storage-provisioner' has hostNetwork: true</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set hostNetwork: false in the pod spec unless required by a system component.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'storage-provisioner' in pod 'storage-provisioner' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.3-ext</code></td>
+          <td>Pod 'storage-provisioner' mounts sensitive hostPath: /tmp</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Remove hostPath volume mounts. Use PersistentVolumeClaims or ConfigMaps/Secrets instead. If the mount is needed by a Dae...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>nginx-b6485fcbb-ftk42</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.5</code></td>
+          <td>Container 'python' in pod 'api-86cdccc75b-n5rvm' allows privilege escalation</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Pod</td>
+          <td><code>api-86cdccc75b-n5rvm</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.allowPrivilegeEscalation: false on every container. This prevents privilege escalation via setuid/se...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.3.1</code></td>
+          <td>Namespace 'default' has no NetworkPolicies</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Namespace</td>
+          <td><code>default</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:
+  apiVersion: networking.k8s.i...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.3.1</code></td>
+          <td>Namespace 'production' has no NetworkPolicies</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Namespace</td>
+          <td><code>production</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:
+  apiVersion: networking.k8s.i...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.3.1</code></td>
+          <td>Namespace 'staging' has no NetworkPolicies</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Namespace</td>
+          <td><code>staging</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Apply a default-deny-all policy to the namespace, then add explicit allow rules. Example:
+  apiVersion: networking.k8s.i...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'default' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>default</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'kube-node-lease' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>kube-node-lease</code></td>
+          <td>kube-node-lease</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'kube-public' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>kube-public</code></td>
+          <td>kube-public</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'kube-system' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>kube-system</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'production' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>production</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.7.1</code></td>
+          <td>Namespace 'staging' has no PodSecurity admission label</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Namespace</td>
+          <td><code>staging</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Add label: pod-security.kubernetes.io/enforce=restricted for production namespaces, or at minimum 'baseline'. For system...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-4</code></td>
+          <td>Deployment 'webapp' container 'node' uses 'latest' or untagged image</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>webapp</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Pin image to a specific immutable tag (SHA digest preferred): image: node@sha256:<digest></td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-4</code></td>
+          <td>Deployment 'nginx' container 'nginx' uses 'latest' or untagged image</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>nginx</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Pin image to a specific immutable tag (SHA digest preferred): image: nginx@sha256:<digest></td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-4</code></td>
+          <td>Deployment 'api' container 'python' uses 'latest' or untagged image</td>
+          <td><span style="color:#ea580c;font-weight:bold">HIGH</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>api</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Pin image to a specific immutable tag (SHA digest preferred): image: python@sha256:<digest></td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'default' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'kube-node-lease' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>kube-node-lease</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'kube-public' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>kube-public</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'kube-system' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'production' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.1.5</code></td>
+          <td>default SA in 'staging' automounts token</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>ServiceAccount</td>
+          <td><code>default</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Set automountServiceAccountToken: false on the default SA unless pods in this namespace explicitly need API access. Use ...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'node' in pod 'webapp-77f559fc47-c8tf5' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>webapp-77f559fc47-c8tf5</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'node' in pod 'webapp-77f559fc47-c8tf5' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>webapp-77f559fc47-c8tf5</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'node' in pod 'webapp-77f559fc47-c8tf5' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>webapp-77f559fc47-c8tf5</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'coredns' in pod 'coredns-7d764666f9-cnrk9' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>coredns-7d764666f9-cnrk9</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.9</code></td>
+          <td>Container 'coredns' in pod 'coredns-7d764666f9-cnrk9' has NET_RAW capability</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>coredns-7d764666f9-cnrk9</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add NET_RAW to capabilities.drop list.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'etcd' in pod 'etcd-minikube' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'etcd' in pod 'etcd-minikube' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'etcd' in pod 'etcd-minikube' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>etcd-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'kube-apiserver' in pod 'kube-apiserver-minikube' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-apiserver-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'kube-controller-manager' in pod 'kube-controller-manager-minikube' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-controller-manager-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'kube-proxy' in pod 'kube-proxy-kbm7w' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'kube-scheduler' in pod 'kube-scheduler-minikube' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-scheduler-minikube</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'storage-provisioner' in pod 'storage-provisioner' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'storage-provisioner' in pod 'storage-provisioner' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'storage-provisioner' in pod 'storage-provisioner' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>nginx-b6485fcbb-ftk42</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>nginx-b6485fcbb-ftk42</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'nginx' in pod 'nginx-b6485fcbb-ftk42' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>nginx-b6485fcbb-ftk42</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.6</code></td>
+          <td>Container 'python' in pod 'api-86cdccc75b-n5rvm' has no runAsUser/runAsNonRoot</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>api-86cdccc75b-n5rvm</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Explicitly set securityContext.runAsNonRoot: true and runAsUser to enforce a non-root execution context.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.7</code></td>
+          <td>Container 'python' in pod 'api-86cdccc75b-n5rvm' has no capability drop</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>api-86cdccc75b-n5rvm</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Add securityContext.capabilities.drop: [ALL] and only add back explicitly required capabilities.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.2.4-ext</code></td>
+          <td>Container 'python' in pod 'api-86cdccc75b-n5rvm' has writable root filesystem</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>api-86cdccc75b-n5rvm</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Set securityContext.readOnlyRootFilesystem: true. Mount writable emptyDir volumes for paths the app actually needs to wr...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'webapp-77f559fc47-c8tf5' in 'default' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>webapp-77f559fc47-c8tf5</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'coredns-7d764666f9-cnrk9' in 'kube-system' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>coredns-7d764666f9-cnrk9</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'kube-proxy-kbm7w' in 'kube-system' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>kube-proxy-kbm7w</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'storage-provisioner' in 'kube-system' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>storage-provisioner</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'nginx-b6485fcbb-ftk42' in 'production' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>nginx-b6485fcbb-ftk42</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-5.4.3</code></td>
+          <td>Pod 'api-86cdccc75b-n5rvm' in 'staging' has SA token auto-mounted</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Pod</td>
+          <td><code>api-86cdccc75b-n5rvm</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">If the pod does not need to call the Kubernetes API, set automountServiceAccountToken: false at the pod or SA level. Use...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-1</code></td>
+          <td>Deployment 'webapp' container 'node' missing resource limits</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>webapp</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed dec...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-1</code></td>
+          <td>DaemonSet 'kube-proxy' container 'kube-proxy' missing resource limits</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>DaemonSet</td>
+          <td><code>kube-proxy</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed dec...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-1</code></td>
+          <td>Deployment 'nginx' container 'nginx' missing resource limits</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>nginx</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed dec...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-1</code></td>
+          <td>Deployment 'api' container 'python' missing resource limits</td>
+          <td><span style="color:#d97706;font-weight:bold">MEDIUM</span></td>
+          <td><span style="color:#dc2626">❌ FAIL</span></td>
+          <td>Deployment</td>
+          <td><code>api</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Set resources.limits.cpu and resources.limits.memory. Also set resources.requests so the scheduler can make informed dec...</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">CIS-4.1.2</code></td>
+          <td>Node 'minikube' OS info collected</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#16a34a">✅ PASS</span></td>
+          <td>Node</td>
+          <td><code>minikube</code></td>
+          <td>cluster-scoped</td>
+          <td style="max-width:300px;font-size:12px"></td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-2</code></td>
+          <td>Deployment 'webapp' container 'node' missing livenessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>webapp</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-3</code></td>
+          <td>Deployment 'webapp' container 'node' missing readinessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>webapp</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Add a readinessProbe to prevent traffic being routed to unready pods.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-6</code></td>
+          <td>Deployment 'webapp' in 'default' has only 1 replica(s)</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>webapp</code></td>
+          <td>default</td>
+          <td style="max-width:300px;font-size:12px">Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-6</code></td>
+          <td>Deployment 'coredns' in 'kube-system' has only 1 replica(s)</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>coredns</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-2</code></td>
+          <td>DaemonSet 'kube-proxy' container 'kube-proxy' missing livenessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>DaemonSet</td>
+          <td><code>kube-proxy</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-3</code></td>
+          <td>DaemonSet 'kube-proxy' container 'kube-proxy' missing readinessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>DaemonSet</td>
+          <td><code>kube-proxy</code></td>
+          <td>kube-system</td>
+          <td style="max-width:300px;font-size:12px">Add a readinessProbe to prevent traffic being routed to unready pods.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-2</code></td>
+          <td>Deployment 'nginx' container 'nginx' missing livenessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>nginx</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-3</code></td>
+          <td>Deployment 'nginx' container 'nginx' missing readinessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>nginx</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Add a readinessProbe to prevent traffic being routed to unready pods.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-6</code></td>
+          <td>Deployment 'nginx' in 'production' has only 1 replica(s)</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>nginx</code></td>
+          <td>production</td>
+          <td style="max-width:300px;font-size:12px">Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-2</code></td>
+          <td>Deployment 'api' container 'python' missing livenessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>api</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Add a livenessProbe (httpGet /healthz or tcpSocket). Tune initialDelaySeconds to avoid premature restarts.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-3</code></td>
+          <td>Deployment 'api' container 'python' missing readinessProbe</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>api</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Add a readinessProbe to prevent traffic being routed to unready pods.</td>
+        </tr>
+        
+        <tr>
+          <td><code style="font-size:11px">K8S-WL-6</code></td>
+          <td>Deployment 'api' in 'staging' has only 1 replica(s)</td>
+          <td><span style="color:#2563eb;font-weight:bold">LOW</span></td>
+          <td><span style="color:#d97706">⚠️ WARN</span></td>
+          <td>Deployment</td>
+          <td><code>api</code></td>
+          <td>staging</td>
+          <td style="max-width:300px;font-size:12px">Set replicas >= 2 for production workloads. Use PodDisruptionBudget to protect HA.</td>
+        </tr>
+        
+    </tbody>
+  </table>
+
+  <div style="margin-top:32px; color:#334155; font-size:12px">
+    Generated by K8s Security Auditor — 2026-04-21T12:47:55.738469 UTC
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Credentials — never commit these
+*.json
+auditor-key*
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+reports/
+*.egg-info/
+.idea/

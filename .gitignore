@@ -1,0 +1,9 @@
+
+# Downloaded tool binaries
+k8s-security-auditor/minikube-darwin-arm64
+**/minikube-*
+
+# Virtualenvs
+venv*/
+.venv/
+**/venv-*/

@@ -1,0 +1,3436 @@
+{
+  "tenant": "mock-tenant",
+  "cloud": "zscaler",
+  "auth_mode": "mock",
+  "started_at": "2026-09-15T23:54:52.947582+00:00",
+  "finished_at": "2026-09-15T23:55:00.200185+00:00",
+  "duration_seconds": 7.252603,
+  "summary": {
+    "total_controls": 33,
+    "status_counts": {
+      "PASS": 16,
+      "FAIL": 15,
+      "WARN": 2,
+      "SKIP": 0,
+      "ERROR": 0
+    },
+    "failures_by_severity": {
+      "CRITICAL": 5,
+      "HIGH": 9,
+      "MEDIUM": 3,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "compliance_score": 48.5,
+    "attack_chains": 6,
+    "risk_score": 85.2,
+    "posture_grade": "F"
+  },
+  "results": [
+    {
+      "control_id": "ZS-ZCC-01",
+      "title": "Client Connector profiles prevent users disabling or uninstalling the agent",
+      "product": "ZCC",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "description": "Checks each active app profile for logout, disable and uninstall passwords plus anti-tampering.",
+      "rationale": "If a user - or malware running as that user - can disable the connector, every ZIA and ZPA control evaporates for that device at will. Tamper protection is what makes the rest of the tenant's policy an actual control rather than a default. Tamper-protection gaps in: Windows Corp Profile.",
+      "remediation": "ZCC Admin > App Profiles: set logout, disable and uninstall passwords on every active profile, enable Anti-Tampering and Strict Enforcement, and store the passwords in the privileged-access vault.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.16",
+          "title": "Monitoring Activities"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "zcc_app_profile",
+          "resource_id": "901",
+          "resource_name": "Windows Corp Profile",
+          "observed": {
+            "missing_passwords": [
+              "disablePassword"
+            ],
+            "enableAntiTampering": false,
+            "strictEnforcement": false
+          },
+          "expected": {
+            "missing_passwords": [],
+            "enableAntiTampering": true
+          },
+          "api_path": "/getAppProfiles"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cvss_score": 8.8,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Initial-access payload runs as the logged-in user and shuts the connector down as a first action. The endpoint drops off the Zscaler data path entirely, so subsequent C2, payload staging and exfiltration never appear in any ZIA or ZPA log.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1562.001",
+        "T1562.004",
+        "T1489"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:52.948716+00:00"
+    },
+    {
+      "control_id": "ZS-ZCC-02",
+      "title": "Forwarding profiles tunnel traffic on trusted networks as well as off them",
+      "product": "ZCC",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Flags forwarding profiles whose on-trusted-network action is NONE or DIRECT rather than TUNNEL.",
+      "rationale": "'Trusted network' means the office LAN, which is exactly where lateral movement happens. Sending that traffic direct assumes a perimeter the organisation bought Zscaler to stop relying on, and creates an inspection gap an attacker can reach by being on-site or on VPN. Profile(s) bypassing on trusted networks: Default Forwarding.",
+      "remediation": "ZCC Admin > Forwarding Profiles: set the on-trusted-network action to Tunnel (Z-Tunnel 2.0). If on-premises appliances handle egress today, plan the cutover rather than leaving a permanent bypass.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "zcc_forwarding_profile",
+          "resource_id": "950",
+          "resource_name": "Default Forwarding",
+          "observed": {
+            "onTrustedNetwork": "NONE",
+            "offTrustedNetwork": "TUNNEL",
+            "tunnelDriverType": "Z_TUNNEL_2_0"
+          },
+          "expected": {
+            "onTrustedNetwork": "TUNNEL"
+          },
+          "api_path": "/getForwardingProfiles"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:A/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_score": 7.3,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "Attacker establishes a foothold on a device while it is on the corporate LAN. Traffic goes direct, bypassing URL filtering, TLS inspection and sandboxing, so the C2 channel establishes cleanly and is invisible to the SWG logs the SOC monitors.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1562.001",
+        "T1071"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:52.949042+00:00"
+    },
+    {
+      "control_id": "ZS-ZCC-03",
+      "title": "Active app profiles enable both ZIA and ZPA services",
+      "product": "ZCC",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks the enableZia / enableZpa flags on active app profiles.",
+      "rationale": "A profile with one service disabled leaves that device outside either the web security or the private access control plane, usually as a leftover from a phased rollout.",
+      "remediation": "ZCC Admin > App Profiles: enable both services on profiles intended for full coverage, or rename the profile to make its limited scope explicit and document why.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        }
+      ],
+      "evidence": [],
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_score": 4.4,
+      "exploitability": "THEORETICAL",
+      "attack_scenario": "Devices in a partially-configured profile are outside the expected control coverage, creating a population the SOC's detection baselines do not account for.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1562"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:52.949275+00:00"
+    },
+    {
+      "control_id": "ZS-ZCC-04",
+      "title": "Enrolled devices run a current Client Connector build",
+      "product": "ZCC",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Flags registered devices below Client Connector 4.4.",
+      "rationale": "The connector is a privileged endpoint agent with a network driver. Old builds miss both security fixes and the enforcement features later policy assumes is present.",
+      "remediation": "ZCC Admin > Administration > Client Connector Support: set the update policy to auto-upgrade, then chase the residual devices that are not checking in.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.1",
+          "title": "Vulnerability Detection"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "title": "Protection Against Malware"
+        }
+      ],
+      "evidence": [],
+      "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "cvss_score": 7.8,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "A local privilege-escalation issue fixed in a newer connector build remains exploitable on the stale population, letting a low-privileged process reach SYSTEM on those endpoints.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1068"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:52.949530+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-01",
+      "title": "TLS/SSL inspection is enabled for the tenant",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "description": "Verifies that ZIA TLS inspection is switched on so that URL filtering, malware scanning, sandboxing and DLP can see decrypted payloads.",
+      "rationale": "Over 95% of web traffic is TLS. With inspection off, every downstream ZIA security engine is reduced to hostname and SNI heuristics.",
+      "remediation": "ZIA Admin > Policy > SSL Inspection: enable inspection and attach an inspection rule matching all users, then stage the intermediate CA to endpoints before enforcing.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality and Integrity"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-13",
+          "title": "Cryptographic Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.10",
+          "title": "Perform Application Layer Filtering"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "10.1",
+          "title": "Deploy and Maintain Anti-Malware Software"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.7",
+          "title": "Restricted Data Transmission"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.24",
+          "title": "Use of Cryptography"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(e)(1)",
+          "title": "Transmission Security"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "4.2",
+          "title": "Strong Cryptography for Transmission"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "ssl_settings",
+          "resource_id": "tenant",
+          "resource_name": "SSL Inspection Settings",
+          "observed": {
+            "enableSSLScan": true
+          },
+          "expected": {
+            "enableSSLScan": true
+          },
+          "api_path": "/sslSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+      "cvss_score": 9.3,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Attacker hosts a payload on an HTTPS site in an uncategorised domain. Without decryption ZIA sees only the hostname, the download completes, and C2 beacons back out over TLS 443 unexamined.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1071.001",
+        "T1573.002"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:53.199636+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-02",
+      "title": "TLS inspection exemption list contains no wildcard or category-wide bypass",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Inspects the SSL exemption list for entries that bypass decryption for an entire URL category or for a wildcard domain.",
+      "rationale": "Exemptions are legitimate for regulated categories, but a '*' entry or a stale migration exception turns a targeted carve-out into a tenant-wide inspection hole that no dashboard highlights. 1 wildcard exemption(s) of 4 total.",
+      "remediation": "ZIA Admin > Policy > SSL Inspection > Exemptions: remove wildcard entries, scope each remaining exemption to a specific FQDN with a documented owner and review date, and enable 'Evaluate policy on global SSL bypass' so URL filtering still applies.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality and Integrity"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.10",
+          "title": "Perform Application Layer Filtering"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.7",
+          "title": "Restricted Data Transmission"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.24",
+          "title": "Use of Cryptography"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "4.2",
+          "title": "Strong Cryptography for Transmission"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "ssl_exemption",
+          "resource_id": "4",
+          "resource_name": "*",
+          "observed": {
+            "entry": {
+              "id": 4,
+              "url": "*",
+              "reason": "temporary - migration 2023"
+            }
+          },
+          "expected": {
+            "scope": "specific FQDN with documented owner"
+          },
+          "api_path": "/sslSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N",
+      "cvss_score": 8.2,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "Attacker identifies a bypassed domain (trivially, by observing which sites present the real certificate rather than the Zscaler CA) and stages payload delivery and C2 on a host under that domain or category.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1090",
+        "T1071.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:53.449910+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-03",
+      "title": "Undecryptable TLS traffic is blocked rather than passed through",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "HIGH",
+      "description": "Checks that sessions ZIA cannot decrypt (pinned certificates, unsupported ciphers, client-certificate handshakes) fail closed.",
+      "rationale": "Failing open on undecryptable traffic gives an attacker a documented evasion: pin a certificate, or negotiate an unsupported cipher, and the session passes uninspected by design.",
+      "remediation": "ZIA Admin > Policy > SSL Inspection: enable 'Block Undecrypted Traffic', then allowlist the specific business applications that legitimately pin certificates.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality and Integrity"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.10",
+          "title": "Perform Application Layer Filtering"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.7",
+          "title": "Restricted Data Transmission"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.24",
+          "title": "Use of Cryptography"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "4.2",
+          "title": "Strong Cryptography for Transmission"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "ssl_settings",
+          "resource_id": "tenant",
+          "resource_name": "SSL Inspection Settings",
+          "observed": {
+            "blockUndecryptTraffic": true,
+            "blockSslTrafficWithNoSniEnabled": true
+          },
+          "expected": {
+            "blockUndecryptTraffic": true,
+            "blockSslTrafficWithNoSniEnabled": true
+          },
+          "api_path": "/sslSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "cvss_score": 6.8,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "Malware pins its own certificate for C2. ZIA cannot decrypt, fails open, and the channel runs unexamined for the life of the implant.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1573.002",
+        "T1090.004"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:53.700085+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-04",
+      "title": "Minimum negotiated TLS version is 1.2 or higher",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks the lowest TLS version ZIA will negotiate with origin servers.",
+      "rationale": "TLS 1.0/1.1 are deprecated (RFC 8996) and carry known downgrade and padding-oracle weaknesses; PCI DSS has disallowed them for years.",
+      "remediation": "ZIA Admin > Policy > SSL Inspection > Advanced: set the minimum TLS version to 1.2, and to 1.3 where application compatibility allows.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality and Integrity"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-13",
+          "title": "Cryptographic Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "3.3",
+          "title": "Configure Data Access Control Lists"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.7",
+          "title": "Restricted Data Transmission"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.24",
+          "title": "Use of Cryptography"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "4.2",
+          "title": "Strong Cryptography for Transmission"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "ssl_settings",
+          "resource_id": "tenant",
+          "resource_name": "SSL Inspection Settings",
+          "observed": {
+            "minTLSVersion": "TLS_1_2"
+          },
+          "expected": {
+            "minTLSVersion": "TLS_1_2 or higher"
+          },
+          "api_path": "/sslSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "cvss_score": 6.5,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "A network-positioned attacker forces a downgrade to TLS 1.0 and attacks the CBC construction (BEAST/Lucky13 class) to recover session material.",
+      "cve_references": [
+        "CVE-2011-3389",
+        "CVE-2013-0169"
+      ],
+      "mitre_attack": [
+        "T1557"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:53.949369+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-05",
+      "title": "Non-HTTP traffic on HTTP/HTTPS ports is blocked",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks whether arbitrary protocols tunnelled over ports 80/443 are permitted through the proxy.",
+      "rationale": "Port 443 is open outbound almost everywhere. Allowing non-HTTP protocols on it hands attackers a general-purpose egress tunnel that no web policy inspects.",
+      "remediation": "ZIA Admin > Administration > Advanced Settings: enable 'Block non-HTTP traffic on HTTP ports' and disable 'Allow non-HTTP traffic on HTTPS port', then onboard legitimate non-HTTP applications through the firewall policy instead.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "advanced_settings",
+          "resource_id": "tenant",
+          "resource_name": "ZIA Advanced Settings",
+          "observed": {
+            "blockNonHttpOnHttpPortEnabled": true,
+            "enableNonHttpOnHttpsPort": false
+          },
+          "expected": {
+            "blockNonHttpOnHttpPortEnabled": true,
+            "enableNonHttpOnHttpsPort": false
+          },
+          "api_path": "/advancedSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "cvss_score": 7.1,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Operator runs an SSH or raw-socket C2 channel over TCP/443. The session never speaks HTTP, so URL filtering and TLS inspection never engage, and the traffic blends with normal HTTPS volume.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1571",
+        "T1048"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:54.199451+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-06",
+      "title": "URL policy is still evaluated for globally SSL-bypassed traffic",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "MEDIUM",
+      "description": "Checks that bypassing decryption does not also bypass URL filtering and threat categorisation.",
+      "rationale": "Without this setting an SSL exemption is a total policy exemption: the session skips both decryption and categorisation, so even a known-malicious destination is allowed.",
+      "remediation": "ZIA Admin > Administration > Advanced Settings: enable 'Evaluate Policy on Global SSL Bypass'.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "advanced_settings",
+          "resource_id": "tenant",
+          "resource_name": "ZIA Advanced Settings",
+          "observed": {
+            "enableEvaluatePolicyOnGlobalSSLBypass": false
+          },
+          "expected": {
+            "enableEvaluatePolicyOnGlobalSSLBypass": true
+          },
+          "api_path": "/advancedSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:L/A:N",
+      "cvss_score": 7.1,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "Payload is served from a domain covered by an SSL bypass. Because policy is not evaluated on bypassed flows, even a category-blocked destination is reachable.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1071.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:54.449483+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-10",
+      "title": "An enabled URL filtering rule blocks known-malicious categories",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "CRITICAL",
+      "description": "Confirms at least one enabled BLOCK rule covers the security URL categories (phishing, malicious content, spyware, botnet).",
+      "rationale": "These categories are Zscaler's own threat intelligence rendered as policy. Leaving them unblocked discards the highest-signal, lowest-false-positive control the platform offers.",
+      "remediation": "ZIA Admin > Policy > URL & Cloud App Control: create a rule with action BLOCK covering the Security categories, applied to all users, and order it above any broad ALLOW rule.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "10.1",
+          "title": "Deploy and Maintain Anti-Malware Software"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "title": "Protection Against Malware"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(5)",
+          "title": "Security Awareness and Training"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "5.2",
+          "title": "Anti-Malware Deployed"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "url_filtering_rule",
+          "resource_id": "101",
+          "resource_name": "Block known-malicious categories",
+          "observed": {
+            "action": "BLOCK",
+            "state": "ENABLED",
+            "urlCategories": [
+              "OTHER_SECURITY",
+              "SPYWARE_OR_ADWARE",
+              "PHISHING",
+              "MALICIOUS_CONTENT",
+              "BOTNET",
+              "MALICIOUS_SITES"
+            ]
+          },
+          "expected": {
+            "action": "BLOCK",
+            "state": "ENABLED"
+          },
+          "api_path": "/urlFilteringRules"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:L",
+      "cvss_score": 9.6,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "A phishing link in a mail that bypassed the mail gateway resolves to a site already categorised as PHISHING. With no blocking rule the credential-harvest page loads normally.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1566.002",
+        "T1189"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:54.699561+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-11",
+      "title": "No enabled URL rule allows all categories for a user population",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Flags enabled ALLOW rules whose URL category selector is ANY or empty, which short-circuits every rule ordered beneath them.",
+      "rationale": "ZIA evaluates URL rules in order and stops at the first match. A catch-all ALLOW rule near the top silently disables every control below it for the users it matches - typically the contractor or executive exception nobody revisits. Catch-all ALLOW rule(s): Allow all - helpdesk temp exception.",
+      "remediation": "ZIA Admin > Policy > URL & Cloud App Control: scope the rule to the specific categories it was created for, move it below the security block rules, and set an expiry/review owner.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-3",
+          "title": "Access Enforcement"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "url_filtering_rule",
+          "resource_id": "102",
+          "resource_name": "Allow all - helpdesk temp exception",
+          "observed": {
+            "action": "ALLOW",
+            "order": 2,
+            "urlCategories": [
+              "ANY"
+            ],
+            "users": [
+              {
+                "id": 9001,
+                "name": "contractor-pool"
+              }
+            ]
+          },
+          "expected": {
+            "urlCategories": "explicit list, not ANY"
+          },
+          "api_path": "/urlFilteringRules"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+      "cvss_score": 8.7,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "Attacker targets a user in the exempted group (identifiable from LinkedIn or a vendor portal). For that user, every category-based block below the catch-all rule is inert.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1566",
+        "T1204.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:54.949773+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-12",
+      "title": "Anonymizer and proxy-avoidance categories are blocked, not cautioned",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "HIGH",
+      "description": "Checks that anonymiser categories carry a BLOCK action rather than CAUTION or ALLOW.",
+      "rationale": "Anonymisers exist to defeat exactly this proxy. A CAUTION action shows an interstitial the user clicks through, which is not a control - it is a speed bump with an audit trail.",
+      "remediation": "ZIA Admin > Policy > URL & Cloud App Control: change the anonymiser rule action to BLOCK. Grant named exceptions to security researchers via a scoped rule above it if needed.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "url_filtering_rule",
+          "resource_id": "103",
+          "resource_name": "Block anonymizers and proxy avoidance",
+          "observed": {
+            "action": "BLOCK",
+            "state": "ENABLED"
+          },
+          "expected": {
+            "action": "BLOCK",
+            "state": "ENABLED"
+          },
+          "api_path": "/urlFilteringRules"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N",
+      "cvss_score": 8.7,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "User (or insider) clicks through the caution page to a web proxy and from there reaches any blocked destination; all subsequent traffic is attributed to the anonymiser, not the real target.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1090.003",
+        "T1562.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:55.200102+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-13",
+      "title": "No security-relevant URL filtering rule is left disabled",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Reports enabled=false BLOCK rules still present in the policy.",
+      "rationale": "A disabled block rule is the fingerprint of a troubleshooting session that was never reverted. It reads as coverage in a policy export while enforcing nothing.",
+      "remediation": "Re-enable the rule, or delete it and record the decision. Do not leave disabled rules in the policy as documentation.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        }
+      ],
+      "evidence": [],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "cvss_score": 5.4,
+      "exploitability": "THEORETICAL",
+      "attack_scenario": "Coverage assumed from the policy document does not exist in the data path; the gap is discovered during incident response rather than during review.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1562.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:55.449369+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-14",
+      "title": "Cloud firewall does not permit any-service egress by default",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Flags enabled ALLOW firewall rules whose network service selector is ANY with no source or destination constraint.",
+      "rationale": "A default-allow egress rule makes the cloud firewall observational. Every non-web protocol an attacker chooses for exfiltration or C2 leaves unimpeded. 1 any/any ALLOW rule(s).",
+      "remediation": "ZIA Admin > Policy > Firewall Control: replace the any/any ALLOW with explicit service rules, and place a default DENY at the bottom of the rule set with full logging enabled.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-3",
+          "title": "Access Enforcement"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "firewall_rule",
+          "resource_id": "201",
+          "resource_name": "Default allow outbound",
+          "observed": {
+            "action": "ALLOW",
+            "nwServices": [
+              {
+                "id": 0,
+                "name": "ANY"
+              }
+            ],
+            "enableFullLogging": true
+          },
+          "expected": {
+            "nwServices": "explicit services",
+            "scope": "constrained"
+          },
+          "api_path": "/firewallFilteringRules"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_score": 8.1,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Implant exfiltrates over DNS or a non-standard high port. The any/any ALLOW rule matches first, so no firewall control applies and, with full logging off, the session is barely recorded.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1048",
+        "T1071.004"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:55.699604+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-15",
+      "title": "Firewall ALLOW rules have full session logging enabled",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks the enableFullLogging flag on enabled ALLOW firewall rules.",
+      "rationale": "Aggregated logging records that a session happened but not enough to reconstruct it. Incident response on a non-web egress path needs the full session record.",
+      "remediation": "ZIA Admin > Policy > Firewall Control: enable full logging on ALLOW rules covering non-web services, and confirm the NSS/log stream feed reaches the SIEM.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-2",
+          "title": "Event Logging"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-12",
+          "title": "Audit Record Generation"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "8.2",
+          "title": "Collect Audit Logs"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.2",
+          "title": "Security Event Monitoring"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "title": "Logging"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.16",
+          "title": "Monitoring Activities"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(b)",
+          "title": "Audit Controls"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "10.2",
+          "title": "Audit Logs Capture Events"
+        }
+      ],
+      "evidence": [],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "cvss_score": 4.3,
+      "exploitability": "THEORETICAL",
+      "attack_scenario": "Post-compromise, responders cannot establish which internal hosts reached the attacker's infrastructure, extending dwell time and widening the eventual breach-notification scope.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1562.008"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:55.949986+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-20",
+      "title": "Cloud Sandbox quarantines first-seen files rather than allowing and scanning",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "description": "Checks the sandbox 'first-time action' setting for files with no prior verdict.",
+      "rationale": "'Allow and scan' delivers the file to the endpoint while analysis runs. For a targeted payload - which is by definition first-seen - that is detection after execution, not prevention. First-time action is ALLOW_SCAN with quarantine off.",
+      "remediation": "ZIA Admin > Policy > Sandbox: set the first-time action to Quarantine for executables, archives and script types, and enable AI Instant Verdict to keep the latency cost low.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-18",
+          "title": "Mobile Code"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "10.1",
+          "title": "Deploy and Maintain Anti-Malware Software"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.1",
+          "title": "Vulnerability Detection"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "title": "Protection Against Malware"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(5)",
+          "title": "Security Awareness and Training"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "5.2",
+          "title": "Anti-Malware Deployed"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "sandbox_settings",
+          "resource_id": "tenant",
+          "resource_name": "Cloud Sandbox",
+          "observed": {
+            "firstTimeEnable": true,
+            "firstTimeOperation": "ALLOW_SCAN",
+            "enableQuarantine": false,
+            "fileTypeCategories": [
+              "EXECUTABLES",
+              "ARCHIVES"
+            ]
+          },
+          "expected": {
+            "firstTimeOperation": "QUARANTINE",
+            "enableQuarantine": true
+          },
+          "api_path": "/sandbox/settings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "cvss_score": 9.6,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Operator compiles a unique dropper per target, so no hash verdict exists. ZIA passes it through while the sandbox detonates; the payload executes on the endpoint minutes before the verdict lands.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1204.002",
+        "T1027"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:56.199205+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-21",
+      "title": "Advanced Threat Protection categories are all set to block",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "HIGH",
+      "description": "Enumerates the ATP engine toggles and reports any left unblocked.",
+      "rationale": "Each ATP toggle corresponds to a distinct detection family. Tenants commonly leave cryptomining and DoH unblocked as 'low impact', which are precisely the two an attacker uses for resource abuse and for evading DNS-based detection.",
+      "remediation": "ZIA Admin > Policy > Advanced Threat Protection: set every category to Block, then tune with explicit allowlist rules rather than by disabling an engine.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "10.1",
+          "title": "Deploy and Maintain Anti-Malware Software"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.1",
+          "title": "Vulnerability Detection"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "title": "Protection Against Malware"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "5.2",
+          "title": "Anti-Malware Deployed"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "atp_settings",
+          "resource_id": "tenant",
+          "resource_name": "Advanced Threat Protection",
+          "observed": {
+            "cmdCtlServerBlocked": true,
+            "cmdCtlTrafficBlocked": true,
+            "malwareSitesBlocked": true,
+            "knownPhishingSitesBlocked": true,
+            "suspectedPhishingSitesBlocked": true,
+            "browserExploitsBlocked": true,
+            "fileFormatVunerabilitesBlocked": true,
+            "cryptoMiningBlocked": true,
+            "dnsOverHttpsBlocked": true
+          },
+          "expected": {
+            "cmdCtlServerBlocked": true,
+            "cmdCtlTrafficBlocked": true,
+            "malwareSitesBlocked": true,
+            "knownPhishingSitesBlocked": true,
+            "suspectedPhishingSitesBlocked": true,
+            "browserExploitsBlocked": true,
+            "fileFormatVunerabilitesBlocked": true,
+            "cryptoMiningBlocked": true,
+            "dnsOverHttpsBlocked": true
+          },
+          "api_path": "/cyberThreatProtection/advancedThreatSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:L",
+      "cvss_score": 8.3,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "With DNS-over-HTTPS unblocked, the implant resolves its C2 through a public DoH resolver, bypassing every DNS-based detection the SOC built its hunting on.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1071.004",
+        "T1496",
+        "T1568.002"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:56.449486+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-22",
+      "title": "Malware protection blocks all payload classes in both directions",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "HIGH",
+      "description": "Checks the malware engine's per-class block toggles and that both inbound and outbound traffic are inspected.",
+      "rationale": "Outbound inspection is the one most often left off. It is what catches an internal host serving malware to partners and turns a single compromise into a third-party incident.",
+      "remediation": "ZIA Admin > Policy > Malware Protection: block every payload class and enable both inbound and outbound inspection.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "10.1",
+          "title": "Deploy and Maintain Anti-Malware Software"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.8",
+          "title": "Unauthorized Software Prevention"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.7",
+          "title": "Protection Against Malware"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(5)",
+          "title": "Security Awareness and Training"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "5.2",
+          "title": "Anti-Malware Deployed"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "malware_settings",
+          "resource_id": "tenant",
+          "resource_name": "Malware Protection",
+          "observed": {
+            "virusBlocked": true,
+            "trojanBlocked": true,
+            "wormBlocked": true,
+            "ransomwareBlocked": true,
+            "remoteAccessToolBlocked": true,
+            "unwantedApplicationsBlocked": true,
+            "inspectInbound": true,
+            "inspectOutbound": true
+          },
+          "expected": {
+            "virusBlocked": true,
+            "trojanBlocked": true,
+            "wormBlocked": true,
+            "ransomwareBlocked": true,
+            "remoteAccessToolBlocked": true,
+            "unwantedApplicationsBlocked": true,
+            "inspectInbound": true,
+            "inspectOutbound": true
+          },
+          "api_path": "/malwareProtectionPolicy"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+      "cvss_score": 9.6,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "A commodity RAT is delivered as a signed installer. With remote-access-tool blocking off it is not treated as malware, and with outbound inspection off the host then distributes it internally and to partners unchecked.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1219",
+        "T1105"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:56.699863+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-23",
+      "title": "Page Risk Index tolerance is set conservatively",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks the ATP risk-tolerance threshold above which pages are blocked.",
+      "rationale": "The Page Risk Index scores a page's structural risk indicators. A permissive threshold means only the most blatant pages are stopped, and the index stops contributing to defence in depth.",
+      "remediation": "ZIA Admin > Policy > Advanced Threat Protection: lower the risk tolerance to 40 or below, monitoring the block log for a week before tightening further.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "9.3",
+          "title": "Maintain and Enforce Network-Based URL Filters"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.1",
+          "title": "Vulnerability Detection"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.23",
+          "title": "Web Filtering"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "atp_settings",
+          "resource_id": "tenant",
+          "resource_name": "Advanced Threat Protection",
+          "observed": {
+            "riskTolerance": 35
+          },
+          "expected": {
+            "riskTolerance": "<= 40"
+          },
+          "api_path": "/cyberThreatProtection/advancedThreatSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+      "cvss_score": 5.4,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "A newly-registered domain hosting an obfuscated credential-harvest page scores just under the tolerance threshold and loads normally.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1566.002"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:56.950168+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-30",
+      "title": "Web DLP rules block rather than merely log sensitive-data egress",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Checks each enabled Web DLP rule's action, and whether an incident receiver and auditor are attached.",
+      "rationale": "A DLP rule in ALLOW/monitor mode produces evidence of a breach after it happens. For regulated data classes - PHI, cardholder data - the control objective is prevention, and an unattached incident receiver means nobody is reviewing the evidence either. 1 of 2 rule(s) monitor without blocking; 1 rule(s) have no incident receiver.",
+      "remediation": "ZIA Admin > Policy > Data Loss Prevention: set regulated-data rules to BLOCK, assign an auditor, and enable the Zscaler Incident Receiver so match evidence is retained for investigation.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-3",
+          "title": "Access Enforcement"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-2",
+          "title": "Event Logging"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "3.3",
+          "title": "Configure Data Access Control Lists"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.7",
+          "title": "Restricted Data Transmission"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.2",
+          "title": "Security Event Monitoring"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "title": "Logging"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(e)(1)",
+          "title": "Transmission Security"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(b)",
+          "title": "Audit Controls"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "10.2",
+          "title": "Audit Logs Capture Events"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "web_dlp_rule",
+          "resource_id": "301",
+          "resource_name": "PCI - card numbers outbound",
+          "observed": {
+            "action": "BLOCK",
+            "severity": "RULE_SEVERITY_HIGH",
+            "auditor": "dlp-auditor@example.com",
+            "zscalerIncidentReceiver": true,
+            "withoutContentInspection": false
+          },
+          "expected": {
+            "action": "BLOCK",
+            "zscalerIncidentReceiver": true
+          },
+          "api_path": "/webDlpRules"
+        },
+        {
+          "resource_type": "web_dlp_rule",
+          "resource_id": "302",
+          "resource_name": "PHI monitor only",
+          "observed": {
+            "action": "ALLOW",
+            "severity": "RULE_SEVERITY_MEDIUM",
+            "auditor": null,
+            "zscalerIncidentReceiver": false,
+            "withoutContentInspection": false
+          },
+          "expected": {
+            "action": "BLOCK",
+            "zscalerIncidentReceiver": true
+          },
+          "api_path": "/webDlpRules"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "cvss_score": 6.5,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "An insider (or an implant using the user's browser session) uploads a PHI extract to personal cloud storage. The monitor-mode rule records the match and lets the upload complete.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1567.002",
+        "T1530"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:57.199269+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-31",
+      "title": "Privileged admins authenticate via SSO, not local password login",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "description": "Flags Super Admin accounts with isPasswordLoginAllowed=true, which bypasses the IdP and therefore the organisation's MFA and conditional access.",
+      "rationale": "A ZIA Super Admin can disable inspection, rewrite policy and export logs for the whole organisation. A local password on that account is an MFA bypass for the most privileged role in the platform. One break-glass account is defensible; a population of them is not. 2 privileged accounts can log in with a local password.",
+      "remediation": "ZIA Admin > Administration > Administrator Management: set privileged admins to SSO-only, retain at most one documented break-glass account with a vaulted credential and alerting on its use.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-2",
+          "title": "Identification and Authentication"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-2",
+          "title": "Account Management"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-6",
+          "title": "Least Privilege"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-5",
+          "title": "Authenticator Management"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "6.5",
+          "title": "Require MFA for Administrative Access"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.15",
+          "title": "Access Control"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "title": "Access Rights"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(d)",
+          "title": "Person or Entity Authentication"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "7.2",
+          "title": "Access Assigned by Need to Know"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "admin_user",
+          "resource_id": "401",
+          "resource_name": "superadmin@example.com",
+          "observed": {
+            "role": "Super Admin",
+            "isPasswordLoginAllowed": true,
+            "adminScopeType": "ORGANIZATION"
+          },
+          "expected": {
+            "isPasswordLoginAllowed": false
+          },
+          "api_path": "/adminUsers"
+        },
+        {
+          "resource_type": "admin_user",
+          "resource_id": "403",
+          "resource_name": "contractor-admin@example.com",
+          "observed": {
+            "role": "Super Admin",
+            "isPasswordLoginAllowed": true,
+            "adminScopeType": "ORGANIZATION"
+          },
+          "expected": {
+            "isPasswordLoginAllowed": false
+          },
+          "api_path": "/adminUsers"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "cvss_score": 10.0,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Credential from an infostealer log or password reuse authenticates directly to the ZIA admin portal, skipping the IdP entirely. The attacker adds a global SSL bypass for their own infrastructure and the tenant is blind to their traffic.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1078.004",
+        "T1556",
+        "T1562.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:57.449496+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-32",
+      "title": "No enabled administrator account is dormant",
+      "product": "ZIA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Flags enabled admin accounts with no login in 90 days.",
+      "rationale": "Dormant admin accounts are the residue of offboarding that stopped at the IdP. They retain full platform privilege, nobody watches their login alerts, and their credentials are the oldest in the tenant. 4 dormant admin account(s) beyond 90 days.",
+      "remediation": "Disable or delete dormant admin accounts, and add ZIA to the joiner/mover/leaver checklist so SCIM deprovisioning covers the admin plane as well as the user plane.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-2",
+          "title": "Account Management"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-6",
+          "title": "Least Privilege"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "title": "Access Rights"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(a)(1)",
+          "title": "Access Control"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "7.2",
+          "title": "Access Assigned by Need to Know"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "admin_user",
+          "resource_id": "401",
+          "resource_name": "superadmin@example.com",
+          "observed": {
+            "role": "Super Admin",
+            "days_since_login": 399
+          },
+          "expected": {
+            "days_since_login": "<= 90"
+          },
+          "api_path": "/adminUsers"
+        },
+        {
+          "resource_type": "admin_user",
+          "resource_id": "402",
+          "resource_name": "soc-lead@example.com",
+          "observed": {
+            "role": "Security Analyst",
+            "days_since_login": 370
+          },
+          "expected": {
+            "days_since_login": "<= 90"
+          },
+          "api_path": "/adminUsers"
+        },
+        {
+          "resource_type": "admin_user",
+          "resource_id": "403",
+          "resource_name": "contractor-admin@example.com",
+          "observed": {
+            "role": "Super Admin",
+            "days_since_login": 1036
+          },
+          "expected": {
+            "days_since_login": "<= 90"
+          },
+          "api_path": "/adminUsers"
+        },
+        {
+          "resource_type": "admin_user",
+          "resource_id": "404",
+          "resource_name": "readonly-audit@example.com",
+          "observed": {
+            "role": "Auditor",
+            "days_since_login": 411
+          },
+          "expected": {
+            "days_since_login": "<= 90"
+          },
+          "api_path": "/adminUsers"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:L",
+      "cvss_score": 10.0,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "A departed contractor's admin credential, still valid, is reused from a breach corpus. Because the account is dormant, its first successful login in a year raises no behavioural alert anywhere.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1078.002",
+        "T1098"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:57.699709+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-33",
+      "title": "SAML SSO and SCIM provisioning are both enabled",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "HIGH",
+      "description": "Checks the tenant authentication settings for SAML and SCIM.",
+      "rationale": "SAML without SCIM means users authenticate through the IdP but their group memberships and deprovisioning do not follow. Policy then keys off stale directory attributes, and a disabled employee keeps their ZIA entitlements.",
+      "remediation": "ZIA Admin > Administration > Authentication Settings: enable SAML with the IdP, then configure SCIM provisioning and confirm deprovisioning events propagate within the SLA.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-2",
+          "title": "Identification and Authentication"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-2",
+          "title": "Account Management"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "6.3",
+          "title": "Require MFA for Externally-Exposed Applications"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "title": "Access Rights"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(d)",
+          "title": "Person or Entity Authentication"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "auth_settings",
+          "resource_id": "tenant",
+          "resource_name": "Authentication Settings",
+          "observed": {
+            "samlEnabled": true,
+            "scimEnabled": true,
+            "autoProvision": true,
+            "passwordStrength": "MEDIUM",
+            "passwordExpiry": "NEVER"
+          },
+          "expected": {
+            "samlEnabled": true,
+            "scimEnabled": true
+          },
+          "api_path": "/authSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "cvss_score": 7.1,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "A terminated employee's account is disabled in the IdP but remains provisioned in ZIA, so their exceptions and policy group memberships persist and can be reached with a cached session or a local password.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1078.004"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:57.949927+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-34",
+      "title": "Audit log retention and log streaming meet investigation needs",
+      "product": "ZIA",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "description": "Checks in-tenant audit retention and that a log stream (NSS or LSS) is feeding an external system.",
+      "rationale": "Median dwell time exceeds the default in-console retention window. Without an external stream, the logs covering the start of an incident have already aged out by the time the incident is detected. In-tenant retention is 30 days; external stream is active.",
+      "remediation": "Enable NSS/Cloud NSS feeds to the SIEM, retain at least 12 months of audit records externally, and verify the feed with a synthetic event on a schedule.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-2",
+          "title": "Event Logging"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-6",
+          "title": "Audit Record Review"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-12",
+          "title": "Audit Record Generation"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "8.2",
+          "title": "Collect Audit Logs"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.2",
+          "title": "Security Event Monitoring"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.15",
+          "title": "Logging"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.16",
+          "title": "Monitoring Activities"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(b)",
+          "title": "Audit Controls"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "10.2",
+          "title": "Audit Logs Capture Events"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "audit_settings",
+          "resource_id": "tenant",
+          "resource_name": "Audit & Session Settings",
+          "observed": {
+            "auditLogRetentionDays": 30,
+            "nssServerEnabled": true,
+            "sessionTimeoutMinutes": 60
+          },
+          "expected": {
+            "auditLogRetentionDays": ">= 180",
+            "nssServerEnabled": true
+          },
+          "api_path": "/auditSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "cvss_score": 4.2,
+      "exploitability": "THEORETICAL",
+      "attack_scenario": "An intrusion detected at day 120 cannot be scoped: the admin-action and web logs covering initial access expired at day 30 and were never streamed anywhere.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1070",
+        "T1562.008"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:58.200159+00:00"
+    },
+    {
+      "control_id": "ZS-ZIA-35",
+      "title": "Administrator session timeout is bounded",
+      "product": "ZIA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks the admin console idle session timeout.",
+      "rationale": "A multi-hour admin session is a long-lived, highly-privileged token sitting in a browser on an endpoint that may itself be compromised.",
+      "remediation": "ZIA Admin > Administration > Advanced Settings: reduce the admin session timeout to 60 minutes or less.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-2",
+          "title": "Account Management"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.15",
+          "title": "Access Control"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "audit_settings",
+          "resource_id": "tenant",
+          "resource_name": "Audit & Session Settings",
+          "observed": {
+            "sessionTimeoutMinutes": 60
+          },
+          "expected": {
+            "sessionTimeoutMinutes": "<= 60"
+          },
+          "api_path": "/auditSettings"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:N",
+      "cvss_score": 7.2,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "Malware on an administrator's workstation steals the console session cookie; an eight-hour timeout gives the attacker a full working day of authenticated admin access without touching credentials or MFA.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1539",
+        "T1550.004"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:58.449426+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-01",
+      "title": "No application segment publishes a wildcard domain over a wide port range",
+      "product": "ZPA",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "description": "Flags enabled app segments combining a wildcard FQDN with a port span wider than 1024 ports.",
+      "rationale": "ZPA's premise is that users reach named applications, not networks. A wildcard segment over the full port range recreates a flat VPN inside a zero-trust product - every host in the domain, on every port, for anyone the access policy lets through. Wildcard wide-port segment(s): Datacenter Wildcard.",
+      "remediation": "ZPA Admin > Application Segments: replace the wildcard with explicit FQDNs, narrow the port ranges to the ports each application actually listens on, and split infrastructure hosts into their own segment group with a dedicated access rule.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-3",
+          "title": "Access Enforcement"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-6",
+          "title": "Least Privilege"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.20",
+          "title": "Networks Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.21",
+          "title": "Security of Network Services"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(a)(1)",
+          "title": "Access Control"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "7.2",
+          "title": "Access Assigned by Need to Know"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "app_segment",
+          "resource_id": "502",
+          "resource_name": "Datacenter Wildcard",
+          "observed": {
+            "domainNames": [
+              "*.dc.internal.example.com"
+            ],
+            "tcpPortRanges": [
+              "1",
+              "65535"
+            ],
+            "port_span": 65534,
+            "segmentGroupName": "Infrastructure"
+          },
+          "expected": {
+            "domainNames": "explicit FQDNs",
+            "port_span": "narrow"
+          },
+          "api_path": "/application"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cvss_score": 9.9,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Attacker with one valid user session enumerates the wildcard segment by resolving internal hostnames, then reaches SMB, RDP and database ports on every datacenter host - lateral movement delivered by the remote access product itself.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1021",
+        "T1210",
+        "T1046"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:58.699707+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-02",
+      "title": "Every ALLOW access rule constrains both identity and device posture",
+      "product": "ZPA",
+      "status": "FAIL",
+      "severity": "CRITICAL",
+      "description": "Checks that each enabled ALLOW rule in the access policy carries both a SCIM/SAML group condition and a POSTURE condition.",
+      "rationale": "An ALLOW rule with only an application condition grants that application to every authenticated principal on any device. Identity without posture means a compromised or unmanaged endpoint with valid credentials is indistinguishable from a corporate laptop. 2 of 3 ALLOW rule(s) lack identity and/or posture conditions; 1 grant access to any authenticated user.",
+      "remediation": "ZPA Admin > Access Policy: add a SCIM group criterion and a posture profile criterion (disk encryption, client certificate, or EDR presence) to every ALLOW rule, starting with rules that publish infrastructure segment groups.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-3",
+          "title": "Access Enforcement"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-6",
+          "title": "Least Privilege"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-2",
+          "title": "Identification and Authentication"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "6.3",
+          "title": "Require MFA for Externally-Exposed Applications"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.15",
+          "title": "Access Control"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.21",
+          "title": "Security of Network Services"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(a)(1)",
+          "title": "Access Control"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(d)",
+          "title": "Person or Entity Authentication"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "7.2",
+          "title": "Access Assigned by Need to Know"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "access_policy_rule",
+          "resource_id": "602",
+          "resource_name": "Allow all to Infrastructure",
+          "observed": {
+            "ruleOrder": "2",
+            "condition_types": [
+              "APP_GROUP"
+            ],
+            "has_identity_condition": false,
+            "has_posture_condition": false
+          },
+          "expected": {
+            "has_identity_condition": true,
+            "has_posture_condition": true
+          },
+          "api_path": "/policySet/rules/policyType/ACCESS_POLICY"
+        },
+        {
+          "resource_type": "access_policy_rule",
+          "resource_id": "603",
+          "resource_name": "Contractors to Finance ERP",
+          "observed": {
+            "ruleOrder": "3",
+            "condition_types": [
+              "APP_GROUP",
+              "SCIM_GROUP"
+            ],
+            "has_identity_condition": true,
+            "has_posture_condition": false
+          },
+          "expected": {
+            "has_identity_condition": true,
+            "has_posture_condition": true
+          },
+          "api_path": "/policySet/rules/policyType/ACCESS_POLICY"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cvss_score": 9.9,
+      "exploitability": "WEAPONIZED",
+      "attack_scenario": "Credentials phished from an employee are replayed from the attacker's own machine. With no posture requirement, ZPA brokers the connection to internal applications exactly as it would for the real laptop.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1078",
+        "T1133",
+        "T1021"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:58.949977+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-03",
+      "title": "No application segment is configured to bypass the ZPA data path",
+      "product": "ZPA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Flags enabled segments with bypassType set to ALWAYS.",
+      "rationale": "A bypassed segment is published in the console but never brokered: traffic goes direct. Its access policy, posture checks and session logging are all decorative, while the console still shows the application as protected. Bypassed segment(s): Legacy RDP Jump Hosts.",
+      "remediation": "ZPA Admin > Application Segments: set bypass to NEVER and route the traffic through App Connectors. If the bypass exists for latency, solve it with connector placement rather than by leaving the data path.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-12",
+          "title": "Audit Record Generation"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.21",
+          "title": "Security of Network Services"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "1.3",
+          "title": "Restrict Network Access to CDE"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "app_segment",
+          "resource_id": "504",
+          "resource_name": "Legacy RDP Jump Hosts",
+          "observed": {
+            "bypassType": "ALWAYS",
+            "domainNames": [
+              "jump01.internal.example.com",
+              "jump02.internal.example.com"
+            ],
+            "tcpPortRanges": [
+              "3389",
+              "3389"
+            ]
+          },
+          "expected": {
+            "bypassType": "NEVER"
+          },
+          "api_path": "/application"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_score": 8.1,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "RDP jump hosts published as a bypassed segment are reachable directly from wherever the client sits. Brute-force and credential-stuffing against them never appear in ZPA logs, and no posture check applies.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1133",
+        "T1021.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:59.199121+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-04",
+      "title": "Segments exposing administrative ports use double encryption and health reporting",
+      "product": "ZPA",
+      "status": "WARN",
+      "severity": "MEDIUM",
+      "description": "For segments publishing SSH, RDP, WinRM or database ports, checks that double encryption and on-access health reporting are enabled.",
+      "rationale": "Administrative protocols are the highest-value targets a ZPA tenant publishes. Double encryption removes the connector operator from the trust path, and health reporting is what makes access to them auditable in near-real time. Administrative-port segment(s) unhardened: Legacy RDP Jump Hosts.",
+      "remediation": "ZPA Admin > Application Segments: enable Double Encryption and set Health Reporting to 'On Access' for segments carrying administrative protocols; prefer privileged remote access (PRA) for RDP/SSH.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality and Integrity"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AU-12",
+          "title": "Audit Record Generation"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "13.4",
+          "title": "Perform Traffic Filtering Between Network Segments"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.2",
+          "title": "Security Event Monitoring"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.21",
+          "title": "Security of Network Services"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.16",
+          "title": "Monitoring Activities"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "4.2",
+          "title": "Strong Cryptography for Transmission"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "app_segment",
+          "resource_id": "504",
+          "resource_name": "Legacy RDP Jump Hosts",
+          "observed": {
+            "tcpPortRanges": [
+              "3389",
+              "3389"
+            ],
+            "doubleEncrypt": false,
+            "healthReporting": "NONE"
+          },
+          "expected": {
+            "doubleEncrypt": true,
+            "healthReporting": "ON_ACCESS"
+          },
+          "api_path": "/application"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "cvss_score": 5.9,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "An RDP segment without health reporting gives no per-access record, so an attacker's interactive sessions to jump hosts blend into normal connector traffic volume.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1021.001",
+        "T1021.004"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:59.449324+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-05",
+      "title": "Every enabled IdP has SCIM provisioning and signed SAML requests",
+      "product": "ZPA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Checks each enabled IdP controller for scimEnabled and signSamlRequest.",
+      "rationale": "Without SCIM, group membership in ZPA drifts from the directory and deprovisioning does not propagate - access policy keys off stale groups. Unsigned SAML requests weaken the federation trust the whole access model rests on. IdP(s) missing SCIM or request signing: Legacy-ADFS.",
+      "remediation": "ZPA Admin > Identity Providers: enable SCIM on every IdP used for user SSO, turn on SAML request signing, and retire IdPs that cannot support both.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-2",
+          "title": "Identification and Authentication"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-2",
+          "title": "Account Management"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-5",
+          "title": "Authenticator Management"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "6.3",
+          "title": "Require MFA for Externally-Exposed Applications"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "5.4",
+          "title": "Restrict Administrator Privileges"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.18",
+          "title": "Access Rights"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(d)",
+          "title": "Person or Entity Authentication"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "idp_controller",
+          "resource_id": "702",
+          "resource_name": "Legacy-ADFS",
+          "observed": {
+            "scimEnabled": false,
+            "signSamlRequest": "0",
+            "forceAuth": false,
+            "ssoType": [
+              "USER"
+            ]
+          },
+          "expected": {
+            "scimEnabled": true,
+            "signSamlRequest": "1"
+          },
+          "api_path": "/idp"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+      "cvss_score": 7.1,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "A departed user removed from the directory keeps their ZPA group membership because SCIM never ran; their cached federation assertion or a re-issued one still resolves to an entitled principal.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1078.004",
+        "T1550.001"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:59.699484+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-06",
+      "title": "Timeout policy forces periodic re-authentication on idle sessions",
+      "product": "ZPA",
+      "status": "FAIL",
+      "severity": "HIGH",
+      "description": "Checks the ZPA timeout policy for an idle re-authentication interval.",
+      "rationale": "An idle timeout of -1 means a brokered session never expires from inactivity. Combined with a long absolute timeout, a stolen session on an endpoint stays usable for weeks regardless of what the IdP does. 1 timeout rule(s) never force idle re-authentication.",
+      "remediation": "ZPA Admin > Policy > Timeout Policy: set an idle re-auth timeout (1 hour or less for privileged segments) and cap the absolute session timeout at 12 hours.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "AC-17",
+          "title": "Remote Access"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "IA-2",
+          "title": "Identification and Authentication"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "6.3",
+          "title": "Require MFA for Externally-Exposed Applications"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.1",
+          "title": "Logical Access Security"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.5.15",
+          "title": "Access Control"
+        },
+        {
+          "framework": "PCI DSS v4.0",
+          "control_id": "8.4",
+          "title": "Multi-Factor Authentication"
+        }
+      ],
+      "evidence": [
+        {
+          "resource_type": "timeout_policy_rule",
+          "resource_id": "611",
+          "resource_name": "Default timeout",
+          "observed": {
+            "reauthIdleTimeout": "-1",
+            "reauthTimeout": "2592000"
+          },
+          "expected": {
+            "reauthIdleTimeout": "positive, <= 43200 seconds"
+          },
+          "api_path": "/policySet/rules/policyType/TIMEOUT_POLICY"
+        }
+      ],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "cvss_score": 6.8,
+      "exploitability": "FUNCTIONAL",
+      "attack_scenario": "An implant on a laptop inherits the live ZPA session. With no idle re-auth, the attacker reaches internal applications on the victim's behalf indefinitely, and disabling the account in the IdP does not sever the established session.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1550",
+        "T1539"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:54:59.949819+00:00"
+    },
+    {
+      "control_id": "ZS-ZPA-07",
+      "title": "Every enabled connector group has redundant, current App Connectors",
+      "product": "ZPA",
+      "status": "PASS",
+      "severity": "MEDIUM",
+      "description": "Checks connector group membership count and whether the group is pinned to a frozen version profile.",
+      "rationale": "A single-connector group is a single point of failure for every application behind it; a frozen version profile means those connectors stop receiving security fixes, and they terminate privileged internal sessions.",
+      "remediation": "ZPA Admin > App Connector Groups: deploy at least two connectors per group across fault domains, and move off frozen version profiles onto Default or a scheduled update window.",
+      "frameworks": [
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SC-7",
+          "title": "Boundary Protection"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "CM-7",
+          "title": "Least Functionality"
+        },
+        {
+          "framework": "NIST SP 800-53 Rev 5",
+          "control_id": "SI-4",
+          "title": "System Monitoring"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "4.1",
+          "title": "Secure Configuration Process"
+        },
+        {
+          "framework": "CIS Critical Security Controls v8",
+          "control_id": "12.2",
+          "title": "Establish and Maintain a Secure Network Architecture"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC7.1",
+          "title": "Vulnerability Detection"
+        },
+        {
+          "framework": "SOC 2 (TSC 2017)",
+          "control_id": "CC6.6",
+          "title": "Boundary Protection Measures"
+        },
+        {
+          "framework": "ISO/IEC 27001:2022",
+          "control_id": "A.8.21",
+          "title": "Security of Network Services"
+        }
+      ],
+      "evidence": [],
+      "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
+      "cvss_score": 7.0,
+      "exploitability": "PROOF_OF_CONCEPT",
+      "attack_scenario": "A connector left on a frozen profile misses a fix for a published connector vulnerability; because the group has no second member, it is also never drained for patching, so the exposure persists.",
+      "cve_references": [],
+      "mitre_attack": [
+        "T1190",
+        "T1499"
+      ],
+      "error": "",
+      "checked_at": "2026-09-15T23:55:00.200030+00:00"
+    }
+  ],
+  "attack_chains": [
+    {
+      "chain_id": "CHAIN-03",
+      "name": "Credential replay to flat internal network",
+      "narrative": "A wildcard application segment publishes the datacenter over the full port range, and the access rules that reach it require neither a directory group nor device posture. Any credential an attacker phishes therefore brokers, from any device, to every host in that domain on every port. This is the VPN flat-network problem reproduced inside the product bought to eliminate it.",
+      "severity": "CRITICAL",
+      "control_ids": [
+        "ZS-ZPA-01",
+        "ZS-ZPA-02"
+      ],
+      "mitre_attack": [
+        "T1078",
+        "T1133",
+        "T1021",
+        "T1210"
+      ],
+      "cvss_score": 9.8
+    },
+    {
+      "chain_id": "CHAIN-01",
+      "name": "Blind delivery to unexamined C2",
+      "narrative": "A wildcard TLS inspection exemption means a chosen domain is never decrypted, and the sandbox allows first-seen files through while it analyses them. An attacker who stages a unique payload on a bypassed domain therefore gets delivery with no content inspection and no detonation verdict in the traffic path - and the same bypass carries the C2 channel back out. Neither control failure alone would do it: inspection alone would catch the payload, and the sandbox alone would catch the file.",
+      "severity": "CRITICAL",
+      "control_ids": [
+        "ZS-ZIA-02",
+        "ZS-ZIA-20",
+        "ZS-ZIA-06"
+      ],
+      "mitre_attack": [
+        "T1189",
+        "T1204.002",
+        "T1071.001"
+      ],
+      "cvss_score": 9.6
+    },
+    {
+      "chain_id": "CHAIN-04",
+      "name": "Admin takeover without touching MFA",
+      "narrative": "Privileged accounts can authenticate with a local password rather than through the IdP, and dormant admin accounts remain enabled. The dormant accounts are the ones with the oldest, most likely breached credentials, and nobody reviews their login alerts. Together they give an attacker a full Super Admin path that never meets conditional access or MFA - and from there policy itself can be rewritten.",
+      "severity": "CRITICAL",
+      "control_ids": [
+        "ZS-ZIA-31",
+        "ZS-ZIA-32"
+      ],
+      "mitre_attack": [
+        "T1078.004",
+        "T1556",
+        "T1098"
+      ],
+      "cvss_score": 9.4
+    },
+    {
+      "chain_id": "CHAIN-02",
+      "name": "Agent kill to full control bypass",
+      "narrative": "The Client Connector can be disabled by the logged-in user, and forwarding profiles already send traffic direct on 'trusted' networks. An attacker with user-level code execution turns off the agent as step one and the endpoint leaves the Zscaler data path entirely - every ZIA and ZPA control, and every log the SOC watches, stops applying to that device with no alert to say so.",
+      "severity": "CRITICAL",
+      "control_ids": [
+        "ZS-ZCC-01",
+        "ZS-ZCC-02"
+      ],
+      "mitre_attack": [
+        "T1562.001",
+        "T1562.004"
+      ],
+      "cvss_score": 9.1
+    },
+    {
+      "chain_id": "CHAIN-05",
+      "name": "Silent exfiltration path",
+      "narrative": "The cloud firewall permits any-service egress, DLP rules observe rather than block, and the corresponding sessions are logged only in aggregate or not streamed off-platform. Sensitive data can therefore leave over a non-web protocol, the DLP engine records a match it does not act on, and the forensic record needed to scope the loss expires before anyone looks.",
+      "severity": "HIGH",
+      "control_ids": [
+        "ZS-ZIA-14",
+        "ZS-ZIA-30",
+        "ZS-ZIA-34"
+      ],
+      "mitre_attack": [
+        "T1048",
+        "T1567",
+        "T1562.008"
+      ],
+      "cvss_score": 8.6
+    },
+    {
+      "chain_id": "CHAIN-06",
+      "name": "Stale identity with a session that never ends",
+      "narrative": "SCIM provisioning is absent, so directory deprovisioning never reaches ZPA, and the timeout policy never forces idle re-authentication. An offboarded user - or an attacker holding their session - keeps brokered access to internal applications, and disabling the account upstream does not sever it.",
+      "severity": "HIGH",
+      "control_ids": [
+        "ZS-ZPA-05",
+        "ZS-ZPA-06"
+      ],
+      "mitre_attack": [
+        "T1078.004",
+        "T1550"
+      ],
+      "cvss_score": 8.1
+    }
+  ],
+  "framework_coverage": {
+    "NIST SP 800-53 Rev 5": {
+      "AC-17": {
+        "title": "Remote Access",
+        "pass": 1,
+        "fail": 6,
+        "controls": [
+          "ZS-ZCC-02",
+          "ZS-ZIA-35",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02",
+          "ZS-ZPA-03",
+          "ZS-ZPA-04",
+          "ZS-ZPA-06"
+        ]
+      },
+      "AC-2": {
+        "title": "Account Management",
+        "pass": 2,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZIA-33",
+          "ZS-ZIA-35",
+          "ZS-ZPA-05"
+        ]
+      },
+      "AC-3": {
+        "title": "Access Enforcement",
+        "pass": 0,
+        "fail": 5,
+        "controls": [
+          "ZS-ZIA-11",
+          "ZS-ZIA-14",
+          "ZS-ZIA-30",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02"
+        ]
+      },
+      "AC-6": {
+        "title": "Least Privilege",
+        "pass": 0,
+        "fail": 4,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02"
+        ]
+      },
+      "AU-12": {
+        "title": "Audit Record Generation",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-34",
+          "ZS-ZPA-03",
+          "ZS-ZPA-04"
+        ]
+      },
+      "AU-2": {
+        "title": "Event Logging",
+        "pass": 1,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-30",
+          "ZS-ZIA-34"
+        ]
+      },
+      "AU-6": {
+        "title": "Audit Record Review",
+        "pass": 0,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-34"
+        ]
+      },
+      "CM-7": {
+        "title": "Least Functionality",
+        "pass": 6,
+        "fail": 3,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-03",
+          "ZS-ZCC-04",
+          "ZS-ZIA-02",
+          "ZS-ZIA-05",
+          "ZS-ZIA-11",
+          "ZS-ZIA-12",
+          "ZS-ZIA-13",
+          "ZS-ZPA-07"
+        ]
+      },
+      "IA-2": {
+        "title": "Identification and Authentication",
+        "pass": 1,
+        "fail": 4,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-33",
+          "ZS-ZPA-02",
+          "ZS-ZPA-05",
+          "ZS-ZPA-06"
+        ]
+      },
+      "IA-5": {
+        "title": "Authenticator Management",
+        "pass": 0,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZPA-05"
+        ]
+      },
+      "SC-13": {
+        "title": "Cryptographic Protection",
+        "pass": 2,
+        "fail": 0,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-04"
+        ]
+      },
+      "SC-18": {
+        "title": "Mobile Code",
+        "pass": 0,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-20"
+        ]
+      },
+      "SC-7": {
+        "title": "Boundary Protection",
+        "pass": 6,
+        "fail": 8,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-02",
+          "ZS-ZCC-03",
+          "ZS-ZIA-05",
+          "ZS-ZIA-06",
+          "ZS-ZIA-10",
+          "ZS-ZIA-11",
+          "ZS-ZIA-12",
+          "ZS-ZIA-14",
+          "ZS-ZIA-21",
+          "ZS-ZIA-30",
+          "ZS-ZPA-01",
+          "ZS-ZPA-03",
+          "ZS-ZPA-07"
+        ]
+      },
+      "SC-8": {
+        "title": "Transmission Confidentiality and Integrity",
+        "pass": 3,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-02",
+          "ZS-ZIA-03",
+          "ZS-ZIA-04",
+          "ZS-ZPA-04"
+        ]
+      },
+      "SI-3": {
+        "title": "Malicious Code Protection",
+        "pass": 6,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-03",
+          "ZS-ZIA-06",
+          "ZS-ZIA-10",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-22",
+          "ZS-ZIA-23"
+        ]
+      },
+      "SI-4": {
+        "title": "System Monitoring",
+        "pass": 5,
+        "fail": 1,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-04",
+          "ZS-ZIA-15",
+          "ZS-ZIA-21",
+          "ZS-ZIA-23",
+          "ZS-ZPA-07"
+        ]
+      }
+    },
+    "CIS Critical Security Controls v8": {
+      "10.1": {
+        "title": "Deploy and Maintain Anti-Malware Software",
+        "pass": 4,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-10",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-22"
+        ]
+      },
+      "12.2": {
+        "title": "Establish and Maintain a Secure Network Architecture",
+        "pass": 3,
+        "fail": 3,
+        "controls": [
+          "ZS-ZCC-02",
+          "ZS-ZCC-03",
+          "ZS-ZIA-05",
+          "ZS-ZIA-14",
+          "ZS-ZPA-01",
+          "ZS-ZPA-07"
+        ]
+      },
+      "13.10": {
+        "title": "Perform Application Layer Filtering",
+        "pass": 2,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-02",
+          "ZS-ZIA-03"
+        ]
+      },
+      "13.4": {
+        "title": "Perform Traffic Filtering Between Network Segments",
+        "pass": 1,
+        "fail": 7,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-02",
+          "ZS-ZIA-05",
+          "ZS-ZIA-14",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02",
+          "ZS-ZPA-03",
+          "ZS-ZPA-04"
+        ]
+      },
+      "3.3": {
+        "title": "Configure Data Access Control Lists",
+        "pass": 1,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-04",
+          "ZS-ZIA-30"
+        ]
+      },
+      "4.1": {
+        "title": "Secure Configuration Process",
+        "pass": 3,
+        "fail": 3,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-04",
+          "ZS-ZIA-02",
+          "ZS-ZIA-11",
+          "ZS-ZIA-13",
+          "ZS-ZPA-07"
+        ]
+      },
+      "5.4": {
+        "title": "Restrict Administrator Privileges",
+        "pass": 2,
+        "fail": 4,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZIA-33",
+          "ZS-ZIA-35",
+          "ZS-ZPA-04",
+          "ZS-ZPA-05"
+        ]
+      },
+      "6.3": {
+        "title": "Require MFA for Externally-Exposed Applications",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-33",
+          "ZS-ZPA-02",
+          "ZS-ZPA-05",
+          "ZS-ZPA-06"
+        ]
+      },
+      "6.5": {
+        "title": "Require MFA for Administrative Access",
+        "pass": 0,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-31"
+        ]
+      },
+      "8.2": {
+        "title": "Collect Audit Logs",
+        "pass": 1,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-34"
+        ]
+      },
+      "9.3": {
+        "title": "Maintain and Enforce Network-Based URL Filters",
+        "pass": 4,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-06",
+          "ZS-ZIA-10",
+          "ZS-ZIA-11",
+          "ZS-ZIA-12",
+          "ZS-ZIA-21",
+          "ZS-ZIA-23"
+        ]
+      }
+    },
+    "SOC 2 (TSC 2017)": {
+      "CC6.1": {
+        "title": "Logical Access Security",
+        "pass": 2,
+        "fail": 7,
+        "controls": [
+          "ZS-ZIA-11",
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZIA-33",
+          "ZS-ZIA-35",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02",
+          "ZS-ZPA-05",
+          "ZS-ZPA-06"
+        ]
+      },
+      "CC6.6": {
+        "title": "Boundary Protection Measures",
+        "pass": 5,
+        "fail": 6,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-02",
+          "ZS-ZCC-03",
+          "ZS-ZIA-01",
+          "ZS-ZIA-05",
+          "ZS-ZIA-12",
+          "ZS-ZIA-14",
+          "ZS-ZPA-01",
+          "ZS-ZPA-03",
+          "ZS-ZPA-04",
+          "ZS-ZPA-07"
+        ]
+      },
+      "CC6.7": {
+        "title": "Restricted Data Transmission",
+        "pass": 3,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-02",
+          "ZS-ZIA-03",
+          "ZS-ZIA-04",
+          "ZS-ZIA-30"
+        ]
+      },
+      "CC6.8": {
+        "title": "Unauthorized Software Prevention",
+        "pass": 4,
+        "fail": 3,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZIA-06",
+          "ZS-ZIA-10",
+          "ZS-ZIA-13",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-22"
+        ]
+      },
+      "CC7.1": {
+        "title": "Vulnerability Detection",
+        "pass": 4,
+        "fail": 1,
+        "controls": [
+          "ZS-ZCC-04",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-23",
+          "ZS-ZPA-07"
+        ]
+      },
+      "CC7.2": {
+        "title": "Security Event Monitoring",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-30",
+          "ZS-ZIA-34",
+          "ZS-ZPA-04"
+        ]
+      }
+    },
+    "ISO/IEC 27001:2022": {
+      "A.5.15": {
+        "title": "Access Control",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-35",
+          "ZS-ZPA-02",
+          "ZS-ZPA-06"
+        ]
+      },
+      "A.5.18": {
+        "title": "Access Rights",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZIA-33",
+          "ZS-ZPA-05"
+        ]
+      },
+      "A.8.15": {
+        "title": "Logging",
+        "pass": 1,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-30",
+          "ZS-ZIA-34"
+        ]
+      },
+      "A.8.16": {
+        "title": "Monitoring Activities",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZIA-15",
+          "ZS-ZIA-34",
+          "ZS-ZPA-04"
+        ]
+      },
+      "A.8.20": {
+        "title": "Networks Security",
+        "pass": 2,
+        "fail": 5,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-02",
+          "ZS-ZCC-03",
+          "ZS-ZIA-05",
+          "ZS-ZIA-14",
+          "ZS-ZIA-30",
+          "ZS-ZPA-01"
+        ]
+      },
+      "A.8.21": {
+        "title": "Security of Network Services",
+        "pass": 1,
+        "fail": 4,
+        "controls": [
+          "ZS-ZPA-01",
+          "ZS-ZPA-02",
+          "ZS-ZPA-03",
+          "ZS-ZPA-04",
+          "ZS-ZPA-07"
+        ]
+      },
+      "A.8.23": {
+        "title": "Web Filtering",
+        "pass": 5,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-06",
+          "ZS-ZIA-10",
+          "ZS-ZIA-11",
+          "ZS-ZIA-12",
+          "ZS-ZIA-13",
+          "ZS-ZIA-23"
+        ]
+      },
+      "A.8.24": {
+        "title": "Use of Cryptography",
+        "pass": 3,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-02",
+          "ZS-ZIA-03",
+          "ZS-ZIA-04"
+        ]
+      },
+      "A.8.7": {
+        "title": "Protection Against Malware",
+        "pass": 4,
+        "fail": 1,
+        "controls": [
+          "ZS-ZCC-04",
+          "ZS-ZIA-10",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-22"
+        ]
+      }
+    },
+    "HIPAA Security Rule": {
+      "164.308(a)(5)": {
+        "title": "Security Awareness and Training",
+        "pass": 2,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-10",
+          "ZS-ZIA-20",
+          "ZS-ZIA-22"
+        ]
+      },
+      "164.312(a)(1)": {
+        "title": "Access Control",
+        "pass": 0,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-32",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02"
+        ]
+      },
+      "164.312(b)": {
+        "title": "Audit Controls",
+        "pass": 1,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-30",
+          "ZS-ZIA-34"
+        ]
+      },
+      "164.312(d)": {
+        "title": "Person or Entity Authentication",
+        "pass": 1,
+        "fail": 3,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-33",
+          "ZS-ZPA-02",
+          "ZS-ZPA-05"
+        ]
+      },
+      "164.312(e)(1)": {
+        "title": "Transmission Security",
+        "pass": 1,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-30"
+        ]
+      }
+    },
+    "PCI DSS v4.0": {
+      "1.3": {
+        "title": "Restrict Network Access to CDE",
+        "pass": 0,
+        "fail": 6,
+        "controls": [
+          "ZS-ZCC-01",
+          "ZS-ZCC-02",
+          "ZS-ZIA-14",
+          "ZS-ZIA-30",
+          "ZS-ZPA-01",
+          "ZS-ZPA-03"
+        ]
+      },
+      "10.2": {
+        "title": "Audit Logs Capture Events",
+        "pass": 1,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-15",
+          "ZS-ZIA-30",
+          "ZS-ZIA-34"
+        ]
+      },
+      "4.2": {
+        "title": "Strong Cryptography for Transmission",
+        "pass": 3,
+        "fail": 2,
+        "controls": [
+          "ZS-ZIA-01",
+          "ZS-ZIA-02",
+          "ZS-ZIA-03",
+          "ZS-ZIA-04",
+          "ZS-ZPA-04"
+        ]
+      },
+      "5.2": {
+        "title": "Anti-Malware Deployed",
+        "pass": 3,
+        "fail": 1,
+        "controls": [
+          "ZS-ZIA-10",
+          "ZS-ZIA-20",
+          "ZS-ZIA-21",
+          "ZS-ZIA-22"
+        ]
+      },
+      "7.2": {
+        "title": "Access Assigned by Need to Know",
+        "pass": 0,
+        "fail": 4,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-32",
+          "ZS-ZPA-01",
+          "ZS-ZPA-02"
+        ]
+      },
+      "8.4": {
+        "title": "Multi-Factor Authentication",
+        "pass": 2,
+        "fail": 4,
+        "controls": [
+          "ZS-ZIA-31",
+          "ZS-ZIA-33",
+          "ZS-ZIA-35",
+          "ZS-ZPA-02",
+          "ZS-ZPA-05",
+          "ZS-ZPA-06"
+        ]
+      }
+    }
+  }
+}
