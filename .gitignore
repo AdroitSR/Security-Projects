@@ -7,3 +7,8 @@ k8s-security-auditor/minikube-darwin-arm64
 venv*/
 .venv/
 **/venv-*/
+
+# vuln-triage-agent outputs
+vuln-triage-agent/out/
+__pycache__/
+.pytest_cache/

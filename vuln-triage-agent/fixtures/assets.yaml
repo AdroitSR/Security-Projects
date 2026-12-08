@@ -1,0 +1,29 @@
+- image: registry.example.com/payments/checkout-api:1.8.2
+  service: checkout-api
+  environment: prod
+  internet_facing: true
+  data_sensitivity: pci
+  runtime_loaded_packages:
+    - org.apache.logging.log4j:log4j-core
+    - org.springframework:spring-beans
+    - libc6
+    - libssl3
+    - openjdk-17-jre-headless
+  compensating_controls:
+    - "WAF in front of ALB with managed core rule set"
+  notes: >-
+    Spring Boot executable jar with embedded Tomcat, JDK 17. Not deployed as a WAR.
+    Accepts JSON from the public internet. No image processing. Healthcheck is an
+    HTTP endpoint inside the JVM, not curl.
+
+- image: registry.example.com/data/report-worker:2.3.0
+  service: report-worker
+  environment: prod
+  internet_facing: false
+  data_sensitivity: internal
+  runtime_loaded_packages: null
+  compensating_controls: []
+  notes: >-
+    Nightly batch job. Has no listening ports and makes outbound HTTPS calls only.
+    The entrypoint script uses curl to fetch config from an internal service before
+    starting the Go binary. Never creates or extracts archives.
